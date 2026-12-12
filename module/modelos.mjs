@@ -196,3 +196,31 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
     };
   }
 }
+
+/* -------------------------------------------- */
+/*  Humano (PNJ) · regras v0.8 §15             */
+/* -------------------------------------------- */
+
+export const OFICIOS = Object.freeze({
+  vila: ["padeira", "oleiro", "lavadeira", "pescador", "parteira", "cortador de pedra"],
+  templo: ["aprendiz de escriba", "sacerdote wab", "cantora do templo", "intendente de celeiro", "embalsamador", "criança da casa do vizir"]
+});
+
+export class HumanoData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      lugar: new f.BooleanField({ initial: false }),
+      oficio: texto(),
+      quer: textoLongo(),
+      teme: textoLongo(),
+      faria: textoLongo(),
+      temperamento: new f.StringField({ required: true, initial: "cetico", choices: { cetico: "BIGODES.Humano.Cetico", devoto: "BIGODES.Humano.Devoto", desperto: "BIGODES.Humano.Desperto" } }),
+      nomeDado: texto(),
+      porque: textoLongo(),
+      segredo: textoLongo(),
+      perigo: textoLongo(),
+      gato: texto(),
+      notas: textoLongo()
+    };
+  }
+}

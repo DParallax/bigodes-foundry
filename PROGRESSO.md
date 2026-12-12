@@ -10,8 +10,8 @@ Regras: `claude/00_BASE_BIGODES.md` e `sistema/regras_v08.md`, no projeto Bigode
 | F0 · Preparação | feita em 12/12: manifesto, arquivo de regras, sistema instalável. Falta: Base atualizada (VTT reaberto) |
 | F1 · A Pesagem | feita e testada pelo André em 12/12 (Forge): pares, sobras, Contrapesos, tokens, Apagamento e Hora da Serpente conferidos. 0.1.2: ankh como ícone, dicas acima dos botões, pool "2 + pontos" |
 | F2 · Ficha, frente | adiantada em 12/12: ficha do gato com atributos, Ka, Ib, Apagamento, Culto, Humano. Falta revisão visual |
-| F3 · Ficha, verso | feita em 12/12 (0.2.0): abas Frente/Verso; Nomes Ganhos (3, com "usado" e invocação na janela da Pesagem), Nomes Esquecidos, coleira e boca, Qualidades, Defeitos, Bênçãos, Maldições e rituais como Items arrastáveis; Marcas (3) e Carregados (7, com riscado); botão Nova sessão; conferência da Balança da Criação e dos limites. **Falta o teste do André** |
-| F4 · Criaturas e Humanos | começada: ficha de criatura e rolagem. Faltam ferimentos aplicados, Humano como PNJ, testes opostos |
+| F3 · Ficha, verso | feita em 12/12 (0.2.0): abas Frente/Verso; Nomes Ganhos (3, com "usado" e invocação na janela da Pesagem), Nomes Esquecidos, coleira e boca, Qualidades, Defeitos, Bênçãos, Maldições e rituais como Items arrastáveis; Marcas (3) e Carregados (7, com riscado); botão Nova sessão; conferência da Balança da Criação e dos limites. Testada pelo André em 12/12 |
+| F4 · Criaturas e Humanos | feita em 12/12 (0.3.0): alvos guardados na rolagem; no cartão da criatura o Grande Escriba aplica Arranhão / Ferida (escolhe Neferu ou Nakht) / golpe Fatal no gato-alvo; no Fatal, o dono do gato recebe o botão Queimar 1 Ka; no cartão do gato, −Equilíbrios no Vigor da criatura-alvo (aviso de derrota em 0); botão Disputar (teste oposto contra a Pesagem anterior de outro personagem, empate pelo par mais extremo); Humano como PNJ (ofício sorteado na tabela, três linhas, temperamento, nome dado, segredo, fio de perigo; variante lugar). **Falta o teste do André** (Ratos de Bronze × Tuya) |
 | F5 · Painel e Pote | a fazer: painel do Grande Escriba, vaso do Pote à vista dos jogadores (racha em 50% e 80%) |
 | F6 · Julgamento e Dons | a fazer |
 | F7 · Mesa de teste | a fazer |
@@ -41,6 +41,12 @@ Regras: `claude/00_BASE_BIGODES.md` e `sistema/regras_v08.md`, no projeto Bigode
 4. **Arranhões somam:** dois Arranhões tiram 2 dados do próximo teste; depois do teste, somem.
 5. **Rolagens de criatura não alimentam a balança** (tokens, Pote, Contrapesos vêm só dos gatos).
 6. **Re-rolar sobras** não desconta Contrapesos sozinho: o bando paga à mão, até o painel da F5.
+
+## Leituras de regra da F4 (confirmar)
+
+7. Ferimento pelos sucessos da criatura numa rolagem só: 1 Arranhão, 2 Ferida, 3+ Fatal. Uma terceira Ferida (Neferu e Nakht já feridos) fica para o Grande Escriba decidir.
+8. Botões de combate só para o Grande Escriba; o jogador só queima o Ka no golpe Fatal.
+9. Disputa compara Equilíbrios (gatos e criaturas neutras/de Maat) com duplicatas (criaturas de Isefet) como "sucessos"; o par mais extremo só desempata entre pares de 7.
 
 ## Simulação (12/12, 100 mil rolagens por linha)
 

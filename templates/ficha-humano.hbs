@@ -1,0 +1,37 @@
+<div class="folha humano">
+  <header class="cabecalho">
+    <img class="retrato" src="{{actor.img}}" alt="{{actor.name}}" data-action="editImage" data-edit="img">
+    <div class="identidade">
+      <input class="nome" type="text" name="name" value="{{actor.name}}" {{#unless editavel}}disabled{{/unless}}>
+      <div class="linha">
+        <label class="caixa"><input type="checkbox" name="system.lugar" {{checked system.lugar}}> {{localize "BIGODES.Humano.Variante"}}</label>
+        <label>{{localize "BIGODES.Humano.Gato"}}<input type="text" name="system.gato" value="{{system.gato}}"></label>
+      </div>
+    </div>
+  </header>
+  <div class="corpo">
+    <section class="bloco">
+      {{#unless system.lugar}}
+      <label>{{localize "BIGODES.Humano.Oficio"}}
+        <span class="com-botao"><input type="text" name="system.oficio" value="{{system.oficio}}">
+        <button type="button" data-action="sortearOficio" data-tooltip="{{localize 'BIGODES.Humano.SortearDica'}}"><i class="fa-solid fa-dice"></i> {{localize "BIGODES.Humano.Sortear"}}</button></span>
+      </label>
+      <label>{{localize "BIGODES.Humano.Temperamento"}}<select name="system.temperamento">{{selectOptions opcoes.temperamento selected=system.temperamento}}</select></label>
+      {{#if avisoDesperto}}<p class="avisos">{{localize "BIGODES.Humano.AvisoDesperto"}}</p>{{/if}}
+      {{/unless}}
+    </section>
+    <section class="bloco">
+      <h4 class="titulo-bloco">{{localize "BIGODES.Humano.TresLinhas"}}</h4>
+      <label><span class="termo">{{r.Quer}}</span><textarea name="system.quer" rows="2">{{system.quer}}</textarea></label>
+      <label><span class="termo">{{r.Teme}}</span><textarea name="system.teme" rows="2">{{system.teme}}</textarea></label>
+      <label><span class="termo">{{r.Faria}}</span><textarea name="system.faria" rows="2">{{system.faria}}</textarea></label>
+    </section>
+    <section class="bloco">
+      <label><span class="termo">{{r.NomeDado}}</span><input type="text" name="system.nomeDado" value="{{system.nomeDado}}"></label>
+      <label>{{localize "BIGODES.Humano.Porque"}}<textarea name="system.porque" rows="2">{{system.porque}}</textarea></label>
+      <label><span class="termo">{{r.Segredo}}</span><textarea name="system.segredo" rows="2">{{system.segredo}}</textarea></label>
+      <label><span class="termo isefet">{{r.Perigo}}</span><textarea name="system.perigo" rows="2">{{system.perigo}}</textarea></label>
+      <label>{{localize "BIGODES.Ficha.Notas"}}<textarea name="system.notas" rows="4">{{system.notas}}</textarea></label>
+    </section>
+  </div>
+</div>

@@ -5,6 +5,7 @@ import { REGRAS } from "./regras.mjs";
 import { montarPool } from "./pesagem.mjs";
 import { planoAtual } from "./configuracoes.mjs";
 import { pesarAtributo, rolarCriatura } from "./rolagem.mjs";
+import { OFICIOS } from "./modelos.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -281,5 +282,53 @@ export class FichaCriatura extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static async #rolar() {
     await rolarCriatura(this.document);
+  }
+}
+
+/* -------------------------------------------- */
+/*  Humano (PNJ)                                */
+/* -------------------------------------------- */
+
+export class FichaHumano extends HandlebarsApplicationMixin(ActorSheetV2) {
+  static DEFAULT_OPTIONS = {
+    classes: ["bigodes", "ficha", "ficha-humano"],
+    position: { width: 560, height: 680 },
+    window: { resizable: true },
+    form: { submitOnChange: true },
+    actions: {
+      sortearOficio: FichaHumano.#sortearOficio
+    }
+  };
+
+  static PARTS = {
+    ficha: { template: "systems/bigodes/templates/ficha-humano.hbs", scrollable: [".corpo"] }
+  };
+
+  async _prepareContext(options) {
+    const ctx = await super._prepareContext(options);
+    const s = this.document.system;
+    ctx.actor = this.document;
+    ctx.system = s;
+    ctx.editavel = this.isEditable;
+    ctx.opcoes = {
+      temperamento: { cetico: t("Humano.Cetico"), devoto: t("Humano.Devoto"), desperto: t("Humano.Desperto") }
+    };
+    ctx.rotulo = k => t(`Humano.${s.lugar ? "Lugar" : "Pessoa"}.${k}`);
+    ctx.r = Object.fromEntries(["Quer", "Teme", "Faria", "NomeDado", "Segredo", "Perigo"].map(k => [k, ctx.rotulo(k)]));
+    ctx.avisoDesperto = s.temperamento === "desperto";
+    return ctx;
+  }
+
+  /** Rola 1d6 duas vezes: coluna (1–3 vila, 4–6 templo e palácio) e linha. */
+  static async #sortearOficio() {
+    const roll = await new Roll("2d6").evaluate();
+    const [coluna, linha] = roll.dice[0].results.map(r => r.result);
+    const lista = coluna <= 3 ? OFICIOS.vila : OFICIOS.templo;
+    const oficio = lista[linha - 1];
+    await this.document.update({ "system.oficio": oficio });
+    await roll.toMessage({
+      speaker: ChatMessage.getSpeaker({ actor: this.document }),
+      flavor: t("Humano.OficioSorteado", { coluna, linha, oficio })
+    }, { rollMode: game.settings.get("core", "rollMode") });
   }
 }

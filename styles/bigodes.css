@@ -194,3 +194,26 @@
 .bigodes.ficha-item .tipo-maldicao .cabecalho { border-bottom: 4px solid var(--bg-isefet); }
 .bigodes.ficha-item .tipo-bencao .cabecalho { border-bottom: 4px solid var(--bg-maat); }
 .bigodes.janela-pesagem .dica { font-size: 11px; color: var(--bg-sepia-clara); margin: 0; }
+
+/* ---------- F4 · combate e Humano ---------- */
+.bigodes.cartao-pesagem .alvos { margin-top: .4rem; border-top: 1px dashed var(--sepia-clara, #6B5A3E); padding-top: .3rem; }
+.bigodes.cartao-pesagem .alvos h4 { margin: 0 0 .2rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: #6B5A3E; }
+.bigodes.cartao-pesagem .alvos ul { list-style: none; margin: 0; padding: 0; }
+.bigodes.cartao-pesagem .alvos li { display: flex; align-items: center; gap: .4rem; margin: .15rem 0; }
+.bigodes.cartao-pesagem .alvos .alvo { flex: 1; font-weight: bold; }
+.bigodes.cartao-pesagem .alvos button { flex: 0 0 auto; width: auto; line-height: 1.4; padding: 0 .5rem; }
+.bigodes.cartao-pesagem .alvos .feito { font-size: .75rem; color: #1E6E68; }
+.bigodes.cartao-pesagem .disputa { margin-top: .3rem; }
+.bigodes.cartao-pesagem .disputa button { width: 100%; }
+.bigodes.aviso-fatal { border: 2px solid #A03A2A; background: #F4EBD9; padding: .4rem; border-radius: 4px; }
+.bigodes.aviso-fatal h3 { color: #A03A2A; text-transform: uppercase; margin: 0 0 .2rem; }
+.bigodes.aviso-fatal button { width: 100%; }
+.bigodes.cartao-disputa { background: #F4EBD9; padding: .4rem; border-radius: 4px; }
+.bigodes.cartao-disputa h3 { text-transform: uppercase; margin: 0 0 .2rem; }
+.bigodes.cartao-disputa .veredito { font-weight: bold; color: #1E6E68; }
+.ficha-humano .com-botao { display: flex; gap: .4rem; }
+.ficha-humano .com-botao input { flex: 1; }
+.ficha-humano .com-botao button { flex: 0 0 auto; width: auto; }
+.ficha-humano .titulo-bloco { text-transform: uppercase; font-size: .8rem; letter-spacing: .05em; margin: 0 0 .3rem; }
+.ficha-humano .termo.isefet { color: #A03A2A; }
+.ficha-humano .caixa input { appearance: auto; accent-color: #1E6E68; }

@@ -5,6 +5,7 @@
 import { REGRAS } from "./regras.mjs";
 import { montarPool, lerGato, lerCriatura, grau, oposta } from "./pesagem.mjs";
 import { SISTEMA, planoAtual } from "./configuracoes.mjs";
+import { alvosAtuais, htmlDosAlvos, htmlDaDisputa, acaoDoEscriba } from "./combate.mjs";
 
 const t = (k, d) => game.i18n.format(`BIGODES.${k}`, d ?? {});
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
@@ -63,7 +64,8 @@ export async function pesarAtributo(actor, atributo, { rapido = false } = {}) {
     dificuldade: escolha.dificuldade,
     pool: { ...pool, pontos, arranhoes, ferida, nomeGanho: nomeGanho?.nome ?? null },
     dados: valores,
-    kaUsado: false
+    kaUsado: false,
+    alvos: alvosAtuais()
   };
   return criarMensagem(actor, roll, dados);
 }
@@ -80,7 +82,8 @@ export async function rolarCriatura(actor, { dados: n } = {}) {
     natureza: s.natureza,
     pool: { dados: total },
     dados: valores,
-    kaUsado: true
+    kaUsado: true,
+    alvos: alvosAtuais()
   };
   return criarMensagem(actor, roll, dados);
 }
@@ -235,6 +238,7 @@ export function htmlDoCartao(dados) {
     </div>
     ${resultado}
     ${cons.length ? `<ul class="consequencias">${cons.join("")}</ul>` : ""}
+    ${htmlDosAlvos(dados, l)}${htmlDaDisputa(dados)}
     ${acoes}
   </div>`;
 }
@@ -248,6 +252,16 @@ export function ativarCartao(message, html) {
   if (!dados) return;
   const cartao = html.querySelector(".cartao-pesagem");
   if (!cartao) return;
+
+  // O que é do Grande Escriba (aplicar ferimento, tirar Vigor, disputa) só ele vê.
+  if (!game.user.isGM) cartao.querySelectorAll("[data-gm]").forEach(el => el.remove());
+  else cartao.querySelectorAll("[data-acao-gm]").forEach(btn => btn.addEventListener("click", async ev => {
+    ev.preventDefault();
+    btn.disabled = true;
+    try {
+      await acaoDoEscriba(message, btn.dataset.acaoGm, Number(btn.dataset.alvo), lerMensagem, htmlDoCartao);
+    } finally { btn.disabled = false; }
+  }));
 
   if (!message.isOwner) {
     cartao.querySelector(".acoes")?.remove();
