@@ -15,6 +15,7 @@ Regras: `claude/00_BASE_BIGODES.md` e `sistema/regras_v08.md`, no projeto Bigode
 | F5 · Painel e Pote | a fazer: painel do Grande Escriba, vaso do Pote à vista dos jogadores (racha em 50% e 80%) |
 | F6 · Julgamento e Dons | a fazer |
 | F7 · Mesa de teste | a fazer |
+| F8 · Tema do Bigodes | pedido do André em 12/12, depois do teste atual: o Foundry inteiro com a cara do Bigodes (paleta oficial, títulos sans-serif em caixa-alta, barra lateral, chat, tela de entrada e pausa) usando as imagens que já existem (ilustrações do livro, Fastplay, arte dos mapas). Apep nunca como animal |
 
 ## Decisões técnicas
 
