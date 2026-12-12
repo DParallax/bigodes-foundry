@@ -56,7 +56,7 @@ export async function pesarAtributo(actor, atributo, { rapido = false } = {}) {
     atributo, patrono, plano,
     rotulo: t(`Atributo.${atributo}`),
     dificuldade: escolha.dificuldade,
-    pool: { ...pool, arranhoes, ferida },
+    pool: { ...pool, pontos, arranhoes, ferida },
     dados: valores,
     kaUsado: false
   };
@@ -115,7 +115,7 @@ async function janelaDaPesagem({ actor, atributo, plano, pontos, patrono, arranh
   if (ferida) pen.push(t("Janela.Ferida"));
   const content = `
     <div class="bigodes janela-pesagem">
-      <p class="resumo"><strong>${esc(actor.name)}</strong> · ${t(`Atributo.${atributo}`)} ${pontos} ${patrono ? "☥" : ""} · ${t(`Plano.${plano}`)}</p>
+      <p class="resumo"><strong>${esc(actor.name)}</strong> · ${t(`Atributo.${atributo}`)} ${pontos} ${patrono ? '<i class="fa-solid fa-ankh"></i>' : ""} · ${t(`Plano.${plano}`)}</p>
       <div class="form-group"><label>${t("Janela.Dificuldade")}</label><select name="dificuldade">${difs}</select></div>
       <div class="form-group"><label>${t("Janela.Bonus")}</label><input type="checkbox" name="bonus"></div>
       ${plano === "duat" ? `<div class="form-group"><label>${t("Janela.FormaDuat")}</label><input type="checkbox" name="formaDuat" checked></div>` : ""}
@@ -197,7 +197,7 @@ export function htmlDoCartao(dados) {
   const p = dados.pool ?? {};
   let composicao = `${p.dados} ${t("Cartao.Dados")}`;
   if (ehGato && p.base !== undefined) {
-    const partes = [`${p.base}`];
+    const partes = [p.pontos !== undefined ? `2 + ${p.pontos} ${t("Cartao.Pontos")}` : `${p.base}`];
     if (p.duat) partes.push(`+${p.duat} ${t("Cartao.Duat")}`);
     if (p.bonus) partes.push(`+${p.bonus} ${t("Cartao.Bonus")}`);
     if (p.cortados) partes.push(`${t("Cartao.Teto")} ${p.teto}`);
@@ -208,11 +208,11 @@ export function htmlDoCartao(dados) {
 
   const acoes = ehGato ? `
     <div class="acoes">
-      <button type="button" data-acao="virar" ${dados.kaUsado ? "disabled" : ""} data-tooltip="${t("Cartao.VirarDica")}">☥ ${t("Cartao.Virar")}</button>
-      <button type="button" data-acao="menos" data-tooltip="${t("Cartao.AjustarDica")}">−1</button>
-      <button type="button" data-acao="mais" data-tooltip="${t("Cartao.AjustarDica")}">+1</button>
-      <button type="button" data-acao="rerolarDado" data-tooltip="${t("Cartao.RerolarDadoDica")}">↻ ${t("Cartao.RerolarDado")}</button>
-      <button type="button" data-acao="rerolarSobras" data-tooltip="${t("Cartao.RerolarSobrasDica")}">↻ ${t("Cartao.RerolarSobras")}</button>
+      <button type="button" data-tooltip-direction="UP" data-acao="virar" ${dados.kaUsado ? "disabled" : ""} data-tooltip="${t("Cartao.VirarDica")}"><i class="fa-solid fa-ankh"></i> ${t("Cartao.Virar")}</button>
+      <button type="button" data-tooltip-direction="UP" data-acao="menos" data-tooltip="${t("Cartao.AjustarDica")}">−1</button>
+      <button type="button" data-tooltip-direction="UP" data-acao="mais" data-tooltip="${t("Cartao.AjustarDica")}">+1</button>
+      <button type="button" data-tooltip-direction="UP" data-acao="rerolarDado" data-tooltip="${t("Cartao.RerolarDadoDica")}">↻ ${t("Cartao.RerolarDado")}</button>
+      <button type="button" data-tooltip-direction="UP" data-acao="rerolarSobras" data-tooltip="${t("Cartao.RerolarSobrasDica")}">↻ ${t("Cartao.RerolarSobras")}</button>
     </div>
     <p class="dica-selecao">${t("Cartao.Selecione")}</p>` : "";
 
@@ -220,7 +220,7 @@ export function htmlDoCartao(dados) {
 
   return `
   <div class="bigodes cartao-pesagem modo-${dados.modo}">
-    <header><h3>${ehGato ? t("Cartao.Titulo") : t("Cartao.TituloCriatura")} · ${esc(dados.rotulo)}${dados.patrono ? " ☥" : ""}</h3>${plano}</header>
+    <header><h3>${ehGato ? t("Cartao.Titulo") : t("Cartao.TituloCriatura")} · ${esc(dados.rotulo)}${dados.patrono ? ' <i class="fa-solid fa-ankh"></i>' : ""}</h3>${plano}</header>
     <div class="composicao">${composicao}</div>
     <div class="mesa-de-dados">
       ${pares ? `<div class="pares">${pares}</div>` : ""}

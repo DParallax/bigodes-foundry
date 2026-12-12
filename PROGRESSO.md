@@ -8,7 +8,7 @@ Regras: `claude/00_BASE_BIGODES.md` e `sistema/regras_v08.md`, no projeto Bigode
 | Etapa | Situação |
 |---|---|
 | F0 · Preparação | feita em 12/12: manifesto, arquivo de regras, sistema instalável. Falta: Base atualizada (VTT reaberto) |
-| F1 · A Pesagem | feita em 12/12: motor, cartão no chat, botões, balança. Simulação bate com a Base. **Falta o teste do André no Foundry** |
+| F1 · A Pesagem | feita e testada pelo André em 12/12 (Forge): pares, sobras, Contrapesos, tokens, Apagamento e Hora da Serpente conferidos. 0.1.2: ankh como ícone, dicas acima dos botões, pool "2 + pontos" |
 | F2 · Ficha, frente | adiantada em 12/12: ficha do gato com atributos, Ka, Ib, Apagamento, Culto, Humano. Falta revisão visual |
 | F3 · Ficha, verso | a fazer: Nomes Ganhos, Carregados, Marcas, inventário, Bênçãos, Maldições, Qualidades e Defeitos (Items) |
 | F4 · Criaturas e Humanos | começada: ficha de criatura e rolagem. Faltam ferimentos aplicados, Humano como PNJ, testes opostos |

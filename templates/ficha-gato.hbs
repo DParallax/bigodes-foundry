@@ -40,7 +40,7 @@
       <div class="medalhoes">
         {{#each atributos}}
         <div class="medalhao {{#if patrono}}patrono{{/if}} {{#if penalizado}}penalizado{{/if}}">
-          <div class="nome-atributo">{{rotulo}}{{#if patrono}} <span class="ankh" data-tooltip="{{localize 'BIGODES.Ficha.Patrono'}}">☥</span>{{/if}}</div>
+          <div class="nome-atributo">{{rotulo}}{{#if patrono}} <span class="ankh" data-tooltip="{{localize 'BIGODES.Ficha.Patrono'}}"><i class="fa-solid fa-ankh"></i></span>{{/if}}</div>
           <div class="parte-do-corpo">{{corpo}}</div>
           <input type="number" name="{{campo}}" value="{{pontos}}" min="0" max="6" data-tooltip="{{localize 'BIGODES.Ficha.Pontos'}}">
           <button type="button" class="pesar" data-action="pesar" data-atributo="{{chave}}" data-tooltip="{{localize 'BIGODES.Ficha.PesarDica'}}">
@@ -59,7 +59,7 @@
       <div class="ka">
         <h2><span class="termo">{{localize "BIGODES.Ficha.Ka"}}</span> <span class="contagem">{{system.ka.value}}/{{system.ka.max}}</span></h2>
         <div class="ankhs">
-          {{#each ka}}<button type="button" class="vida {{#if viva}}viva{{else}}queimada{{/if}}" data-action="marcarKa" data-n="{{n}}">☥</button>{{/each}}
+          {{#each ka}}<button type="button" class="vida {{#if viva}}viva{{else}}queimada{{/if}}" data-action="marcarKa" data-n="{{n}}"><i class="fa-solid fa-ankh"></i></button>{{/each}}
         </div>
         <button type="button" class="fatal" data-action="queimarKa">{{localize "BIGODES.Ficha.QueimarKa"}}</button>
       </div>
