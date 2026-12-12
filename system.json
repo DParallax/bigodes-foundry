@@ -41,5 +41,8 @@
     "distance": 0.5,
     "units": "côvado"
   },
-  "primaryTokenAttribute": "ka"
+  "primaryTokenAttribute": "ka",
+  "url": "https://github.com/DParallax/bigodes-foundry",
+  "manifest": "https://github.com/DParallax/bigodes-foundry/releases/latest/download/system.json",
+  "download": "https://github.com/DParallax/bigodes-foundry/releases/download/v0.1.1/bigodes.zip"
 }
