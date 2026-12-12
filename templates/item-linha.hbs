@@ -1,0 +1,10 @@
+<li class="item draggable {{#if sys.usado}}usado{{/if}}" data-item-id="{{id}}">
+  <img src="{{img}}" alt="">
+  <div class="texto" data-action="editarItem">
+    <span class="nome">{{nome}}{{#if pontos}} <span class="pontos">({{sys.pontos}})</span>{{/if}}{{#if sys.circulo}} <span class="pontos">· {{localize "BIGODES.Item.Circulo"}} {{sys.circulo}}</span>{{/if}}</span>
+    {{#if resumo}}<span class="resumo">{{resumo}}</span>{{/if}}
+  </div>
+  {{#if uso}}<a class="uso {{#if sys.usado}}marcado{{/if}}" data-action="alternarUso" data-tooltip="{{localize 'BIGODES.Verso.UsadoDica'}}"><i class="fa-solid {{#if sys.usado}}fa-circle-check{{else}}fa-circle{{/if}}"></i></a>{{/if}}
+  <a data-action="editarItem" data-tooltip="{{localize 'BIGODES.Verso.Editar'}}"><i class="fa-solid fa-pen"></i></a>
+  <a data-action="apagarItem" data-tooltip="{{localize 'BIGODES.Verso.Apagar'}}"><i class="fa-solid fa-trash"></i></a>
+</li>

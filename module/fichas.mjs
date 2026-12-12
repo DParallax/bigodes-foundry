@@ -28,9 +28,18 @@ export class FichaGato extends HandlebarsApplicationMixin(ActorSheetV2) {
       marcarKa: FichaGato.#marcarKa,
       queimarKa: FichaGato.#queimarKa,
       marcarIb: FichaGato.#marcarIb,
-      marcarApagamento: FichaGato.#marcarApagamento
+      marcarApagamento: FichaGato.#marcarApagamento,
+      aba: FichaGato.#aba,
+      criarItem: FichaGato.#criarItem,
+      editarItem: FichaGato.#editarItem,
+      apagarItem: FichaGato.#apagarItem,
+      alternarUso: FichaGato.#alternarUso,
+      novaSessao: FichaGato.#novaSessao
     }
   };
+
+  /** Aba aberta (frente ou verso); fica guardada enquanto a ficha existir. */
+  _aba = "frente";
 
   static PARTS = {
     ficha: { template: "systems/bigodes/templates/ficha-gato.hbs", scrollable: [".corpo"] }
@@ -75,6 +84,34 @@ export class FichaGato extends HandlebarsApplicationMixin(ActorSheetV2) {
     });
     ctx.apagamento = Array.from({ length: REGRAS.apagamento.caixas }, (_, i) => ({ n: i + 1, marcada: i < s.apagamento, nome: i + 1 === REGRAS.apagamento.borrao ? t("Apagamento.NomeBorrao") : i + 1 === REGRAS.apagamento.paginaEmBranco ? t("Apagamento.NomePagina") : "" }));
 
+    ctx.abaFrente = this._aba === "frente";
+    ctx.abaVerso = this._aba === "verso";
+
+    // Verso
+    const itens = actor.items.contents.sort((a, b) => (a.sort - b.sort) || a.name.localeCompare(b.name));
+    const doTipo = tipo => itens.filter(i => i.type === tipo).map(i => ({
+      id: i.id, nome: i.name, img: i.img, sys: i.system,
+      resumo: (i.system.efeito ?? "").replace(/<[^>]+>/g, "").slice(0, 140)
+    }));
+    ctx.listas = [
+      { tipo: "qualidade", rotulo: t("Verso.Qualidades"), itens: doTipo("qualidade"), pontos: true },
+      { tipo: "defeito", rotulo: t("Verso.Defeitos"), itens: doTipo("defeito"), pontos: true },
+      { tipo: "bencao", rotulo: t("Verso.Bencaos"), itens: doTipo("bencao"), uso: true, limite: 3 },
+      { tipo: "maldicao", rotulo: t("Verso.Maldicoes"), itens: doTipo("maldicao"), limite: 2, isefet: true },
+      { tipo: "ritual", rotulo: t("Verso.Rituais"), itens: doTipo("ritual"), uso: true, limite: s.atributos.akhu.pontos }
+    ];
+    const objetos = doTipo("objeto");
+    ctx.coleira = objetos.filter(o => o.sys.lugar === "coleira");
+    ctx.boca = objetos.filter(o => o.sys.lugar === "boca");
+    ctx.guardados = objetos.filter(o => o.sys.lugar === "guardado");
+    ctx.balanca = {
+      q: itens.filter(i => i.type === "qualidade").reduce((a, i) => a + i.system.pontos, 0),
+      d: itens.filter(i => i.type === "defeito").reduce((a, i) => a + i.system.pontos, 0)
+    };
+    ctx.nomes = Object.entries(s.nomesGanhos).map(([chave, n], i) => ({ chave, n: i + 1, ...n }));
+    ctx.carregados = Object.entries(s.carregados).map(([chave, c], i) => ({ chave, n: i + 1, ...c }));
+    ctx.marcas = Object.entries(s.marcas).map(([chave, m], i) => ({ chave, n: i + 1, texto: m }));
+
     ctx.pontosTotais = s.pontosTotais;
     ctx.avisos = s.avisos;
     ctx.juramento = s.juramento;
@@ -117,11 +154,94 @@ export class FichaGato extends HandlebarsApplicationMixin(ActorSheetV2) {
     await this.document.update({ "system.ib": Number(alvo.dataset.v) });
   }
 
+  static #aba(event, alvo) {
+    this._aba = alvo.dataset.aba;
+    this.render();
+  }
+
+  static async #criarItem(event, alvo) {
+    if (!this.isEditable) return;
+    const tipo = alvo.dataset.tipo;
+    const dados = { name: t(`NovoItem.${tipo}`), type: tipo };
+    if (alvo.dataset.lugar) dados.system = { lugar: alvo.dataset.lugar };
+    const [item] = await this.document.createEmbeddedDocuments("Item", [dados]);
+    item?.sheet.render(true);
+  }
+
+  static #editarItem(event, alvo) {
+    this.document.items.get(alvo.closest("[data-item-id]").dataset.itemId)?.sheet.render(true);
+  }
+
+  static async #apagarItem(event, alvo) {
+    if (!this.isEditable) return;
+    const item = this.document.items.get(alvo.closest("[data-item-id]").dataset.itemId);
+    if (!item) return;
+    const ok = await foundry.applications.api.DialogV2.confirm({
+      window: { title: t("Verso.Apagar") },
+      content: `<p>${t("Verso.ApagarPergunta", { nome: foundry.utils.escapeHTML(item.name) })}</p>`,
+      rejectClose: false
+    });
+    if (ok) await item.delete();
+  }
+
+  static async #alternarUso(event, alvo) {
+    if (!this.isEditable) return;
+    const item = this.document.items.get(alvo.closest("[data-item-id]").dataset.itemId);
+    if (item) await item.update({ "system.usado": !item.system.usado });
+  }
+
+  /** Começo de sessão: libera Nomes Ganhos, Bênçãos, rituais e itens marcados como usados. */
+  static async #novaSessao() {
+    if (!this.isEditable) return;
+    const atualizar = Object.fromEntries(Object.keys(this.document.system.nomesGanhos).map(k => [`system.nomesGanhos.${k}.usado`, false]));
+    await this.document.update(atualizar);
+    const itens = this.document.items.filter(i => i.system.usado).map(i => ({ _id: i.id, "system.usado": false }));
+    if (itens.length) await this.document.updateEmbeddedDocuments("Item", itens);
+    ui.notifications.info(t("Verso.SessaoNova", { nome: this.document.name }));
+  }
+
   static async #marcarApagamento(event, alvo) {
     if (!this.isEditable) return;
     const n = Number(alvo.dataset.n);
     const atual = this.document.system.apagamento;
     await this.document.update({ "system.apagamento": n === atual ? n - 1 : n });
+  }
+}
+
+/* -------------------------------------------- */
+/*  Ficha de item (cartas, Qualidades, rituais) */
+/* -------------------------------------------- */
+
+const { ItemSheetV2 } = foundry.applications.sheets;
+
+export class FichaItem extends HandlebarsApplicationMixin(ItemSheetV2) {
+  static DEFAULT_OPTIONS = {
+    classes: ["bigodes", "ficha", "ficha-item"],
+    position: { width: 480, height: 460 },
+    window: { resizable: true },
+    form: { submitOnChange: true }
+  };
+
+  static PARTS = {
+    ficha: { template: "systems/bigodes/templates/ficha-item.hbs", scrollable: [".corpo"] }
+  };
+
+  async _prepareContext(options) {
+    const ctx = await super._prepareContext(options);
+    const item = this.document;
+    ctx.item = item;
+    ctx.system = item.system;
+    ctx.tipo = item.type;
+    ctx.tipoRotulo = game.i18n.localize(`TYPES.Item.${item.type}`);
+    ctx.editavel = this.isEditable;
+    ctx.e = Object.fromEntries(["qualidade", "defeito", "bencao", "maldicao", "objeto", "ritual"].map(k => [k, item.type === k]));
+    ctx.opcoes = {
+      familia: { tumba: t("Familia.tumba"), nome: t("Familia.nome"), corpo: t("Familia.corpo"), alma: t("Familia.alma"), lingua: t("Familia.lingua") },
+      lugar: { coleira: t("Lugar.coleira"), boca: t("Lugar.boca"), guardado: t("Lugar.guardado") },
+      circulo: { 1: "1", 2: "2", 3: "3", 4: "4" },
+      pontos: { 1: "1", 2: "2", 3: "3" }
+    };
+    return ctx;
   }
 }
 

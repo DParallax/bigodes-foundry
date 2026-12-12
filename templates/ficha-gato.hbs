@@ -21,7 +21,14 @@
     </div>
   </header>
 
+  <nav class="abas">
+    <button type="button" class="{{#if abaFrente}}ativa{{/if}}" data-action="aba" data-aba="frente">{{localize "BIGODES.Ficha.Frente"}}</button>
+    <button type="button" class="{{#if abaVerso}}ativa{{/if}}" data-action="aba" data-aba="verso">{{localize "BIGODES.Ficha.Verso"}}</button>
+    <button type="button" class="sessao" data-action="novaSessao" data-tooltip="{{localize 'BIGODES.Verso.NovaSessaoDica'}}"><i class="fa-solid fa-moon"></i> {{localize "BIGODES.Verso.NovaSessao"}}</button>
+  </nav>
+
   <div class="corpo">
+  {{#if abaFrente}}
     {{!-- IB: a balança do coração --}}
     <section class="bloco ib">
       <h2><span class="termo">{{localize "BIGODES.Ficha.Ib"}}</span></h2>
@@ -102,5 +109,72 @@
       <h2>{{localize "BIGODES.Ficha.Notas"}}</h2>
       <textarea name="system.notas" rows="4">{{system.notas}}</textarea>
     </section>
+  {{/if}}
+
+  {{#if abaVerso}}
+    {{!-- NOMES GANHOS --}}
+    <section class="bloco nomes">
+      <h2><span class="termo">{{localize "BIGODES.Verso.NomesGanhos"}}</span> <span class="contagem">{{localize "BIGODES.Verso.NomesDica"}}</span></h2>
+      {{#each nomes}}
+      <div class="linha nome-ganho {{#if usado}}usado{{/if}}">
+        <span class="numero">{{n}}</span>
+        <input type="text" name="system.nomesGanhos.{{chave}}.nome" value="{{nome}}" placeholder="{{localize 'BIGODES.Verso.Nome'}}">
+        <input type="text" name="system.nomesGanhos.{{chave}}.feito" value="{{feito}}" placeholder="{{localize 'BIGODES.Verso.Feito'}}">
+        <label class="usado" data-tooltip="{{localize 'BIGODES.Verso.UsadoDica'}}"><input type="checkbox" name="system.nomesGanhos.{{chave}}.usado" {{checked usado}}> {{localize "BIGODES.Verso.Usado"}}</label>
+      </div>
+      {{/each}}
+      <label>{{localize "BIGODES.Verso.NomesEsquecidos"}}<textarea class="riscado" name="system.nomesEsquecidos" rows="2">{{system.nomesEsquecidos}}</textarea></label>
+    </section>
+
+    {{!-- INVENTÁRIO --}}
+    <section class="bloco inventario">
+      <h2>{{localize "BIGODES.Verso.Inventario"}} <span class="contagem">{{localize "BIGODES.Verso.InventarioDica"}}</span></h2>
+      <div class="grade-2">
+        <div class="vaga">
+          <h3>{{localize "BIGODES.Lugar.coleira"}} <a data-action="criarItem" data-tipo="objeto" data-lugar="coleira" data-tooltip="{{localize 'BIGODES.Verso.Criar'}}"><i class="fa-solid fa-plus"></i></a></h3>
+          <ol class="itens">{{#each coleira}}{{> "systems/bigodes/templates/item-linha.hbs" uso=true}}{{else}}<li class="vazio">—</li>{{/each}}</ol>
+        </div>
+        <div class="vaga">
+          <h3>{{localize "BIGODES.Lugar.boca"}} <a data-action="criarItem" data-tipo="objeto" data-lugar="boca" data-tooltip="{{localize 'BIGODES.Verso.Criar'}}"><i class="fa-solid fa-plus"></i></a></h3>
+          <ol class="itens">{{#each boca}}{{> "systems/bigodes/templates/item-linha.hbs" uso=true}}{{else}}<li class="vazio">—</li>{{/each}}</ol>
+        </div>
+      </div>
+      {{#if guardados.length}}
+      <h3>{{localize "BIGODES.Lugar.guardado"}}</h3>
+      <ol class="itens">{{#each guardados}}{{> "systems/bigodes/templates/item-linha.hbs" uso=true}}{{/each}}</ol>
+      {{/if}}
+    </section>
+
+    {{!-- CARTAS, QUALIDADES, DEFEITOS E RITUAIS --}}
+    {{#each listas}}
+    <section class="bloco lista-{{tipo}}">
+      <h2 class="{{#if isefet}}isefet{{/if}}">{{rotulo}}
+        <span class="contagem">{{itens.length}}{{#if limite}}/{{limite}}{{/if}}</span>
+        <a class="criar" data-action="criarItem" data-tipo="{{tipo}}" data-tooltip="{{localize 'BIGODES.Verso.Criar'}}"><i class="fa-solid fa-plus"></i></a>
+      </h2>
+      <ol class="itens">
+        {{#each itens}}{{> "systems/bigodes/templates/item-linha.hbs" uso=../uso pontos=../pontos}}{{else}}<li class="vazio">{{localize "BIGODES.Verso.Arraste"}}</li>{{/each}}
+      </ol>
+    </section>
+    {{/each}}
+    <p class="balanca-criacao {{#unless (eq balanca.q balanca.d)}}desequilibrada{{/unless}}">{{localize "BIGODES.Verso.Balanca"}}: {{balanca.q}} × {{balanca.d}}</p>
+
+    {{!-- MARCAS E CARREGADOS --}}
+    <section class="bloco grade-2">
+      <div>
+        <h2><span class="termo">{{localize "BIGODES.Verso.Marcas"}}</span> <span class="contagem">{{localize "BIGODES.Verso.MarcasDica"}}</span></h2>
+        {{#each marcas}}<input type="text" name="system.marcas.{{chave}}" value="{{texto}}" placeholder="{{n}}">{{/each}}
+      </div>
+      <div>
+        <h2><span class="termo">{{localize "BIGODES.Verso.Carregados"}}</span> <span class="contagem">{{localize "BIGODES.Verso.CarregadosDica"}}</span></h2>
+        {{#each carregados}}
+        <div class="linha carregado {{#if riscado}}riscado{{/if}}">
+          <input type="text" name="system.carregados.{{chave}}.nome" value="{{nome}}" placeholder="{{n}}">
+          <label data-tooltip="{{localize 'BIGODES.Verso.RiscadoDica'}}"><input type="checkbox" name="system.carregados.{{chave}}.riscado" {{checked riscado}}> {{localize "BIGODES.Verso.Riscado"}}</label>
+        </div>
+        {{/each}}
+      </div>
+    </section>
+  {{/if}}
   </div>
 </div>

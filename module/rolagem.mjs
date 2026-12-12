@@ -38,17 +38,22 @@ export async function pesarAtributo(actor, atributo, { rapido = false } = {}) {
   const ferida = (atributo === "neferu" && s.ferimentos.feridaNeferu) || (atributo === "nakht" && s.ferimentos.feridaNakht) ? 1 : 0;
   const arranhoes = s.ferimentos.arranhoes;
 
-  let escolha = { dificuldade: "normal", bonus: 0, formaDuat: plano === "duat" };
+  let escolha = { dificuldade: "normal", bonus: 0, formaDuat: plano === "duat", nome: "" };
   if (!rapido) {
-    escolha = await janelaDaPesagem({ actor, atributo, plano, pontos, patrono, arranhoes, ferida });
+    escolha = await janelaDaPesagem({ actor, atributo, plano, pontos, patrono, arranhoes, ferida, nomes: s.nomesEmUso.filter(n => !n.usado) });
     if (!escolha) return null;
   }
+  const nomeGanho = escolha.nome ? s.nomesGanhos[escolha.nome] : null;
+  if (nomeGanho) escolha.bonus = 1;
 
   const pool = montarPool({ pontos, patrono, plano, formaDuat: escolha.formaDuat, bonus: escolha.bonus, penalidade: arranhoes + ferida });
   const { roll, valores } = await rolarD6(pool.dados);
 
-  // O Arranhão vale só para o próximo teste.
-  if (arranhoes > 0) await actor.update({ "system.ferimentos.arranhoes": 0 });
+  // O Arranhão vale só para o próximo teste; o Nome Ganho, 1×/sessão.
+  const mudancas = {};
+  if (arranhoes > 0) mudancas["system.ferimentos.arranhoes"] = 0;
+  if (nomeGanho) mudancas[`system.nomesGanhos.${escolha.nome}.usado`] = true;
+  if (Object.keys(mudancas).length) await actor.update(mudancas);
 
   const dados = {
     tipo: "pesagem", modo: "gato", versao: REGRAS.versao,
@@ -56,7 +61,7 @@ export async function pesarAtributo(actor, atributo, { rapido = false } = {}) {
     atributo, patrono, plano,
     rotulo: t(`Atributo.${atributo}`),
     dificuldade: escolha.dificuldade,
-    pool: { ...pool, pontos, arranhoes, ferida },
+    pool: { ...pool, pontos, arranhoes, ferida, nomeGanho: nomeGanho?.nome ?? null },
     dados: valores,
     kaUsado: false
   };
@@ -107,7 +112,7 @@ async function criarMensagem(actor, roll, dados) {
 /*  A janela antes de rolar                     */
 /* -------------------------------------------- */
 
-async function janelaDaPesagem({ actor, atributo, plano, pontos, patrono, arranhoes, ferida }) {
+async function janelaDaPesagem({ actor, atributo, plano, pontos, patrono, arranhoes, ferida, nomes = [] }) {
   const difs = ["normal", "dificil", "divina", "mistico"]
     .map(d => `<option value="${d}">${t(`Grau.${d}`)} (${REGRAS.dificuldades[d]})</option>`).join("");
   const pen = [];
@@ -118,6 +123,7 @@ async function janelaDaPesagem({ actor, atributo, plano, pontos, patrono, arranh
       <p class="resumo"><strong>${esc(actor.name)}</strong> · ${t(`Atributo.${atributo}`)} ${pontos} ${patrono ? '<i class="fa-solid fa-ankh"></i>' : ""} · ${t(`Plano.${plano}`)}</p>
       <div class="form-group"><label>${t("Janela.Dificuldade")}</label><select name="dificuldade">${difs}</select></div>
       <div class="form-group"><label>${t("Janela.Bonus")}</label><input type="checkbox" name="bonus"></div>
+      ${nomes.length ? `<div class="form-group"><label>${t("Janela.NomeGanho")}</label><select name="nome"><option value="">—</option>${nomes.map(n => `<option value="${n.chave}">${esc(n.nome)}${n.feito ? ` (${esc(n.feito)})` : ""}</option>`).join("")}</select></div><p class="dica">${t("Janela.NomeGanhoDica")}</p>` : ""}
       ${plano === "duat" ? `<div class="form-group"><label>${t("Janela.FormaDuat")}</label><input type="checkbox" name="formaDuat" checked></div>` : ""}
       ${pen.length ? `<p class="penalidades">${pen.join(" · ")}</p>` : ""}
     </div>`;
@@ -131,7 +137,8 @@ async function janelaDaPesagem({ actor, atributo, plano, pontos, patrono, arranh
         return {
           dificuldade: el.dificuldade.value,
           bonus: el.bonus.checked ? 1 : 0,
-          formaDuat: el.formaDuat ? el.formaDuat.checked : false
+          formaDuat: el.formaDuat ? el.formaDuat.checked : false,
+          nome: el.nome ? el.nome.value : ""
         };
       }
     }],
@@ -199,7 +206,7 @@ export function htmlDoCartao(dados) {
   if (ehGato && p.base !== undefined) {
     const partes = [p.pontos !== undefined ? `2 + ${p.pontos} ${t("Cartao.Pontos")}` : `${p.base}`];
     if (p.duat) partes.push(`+${p.duat} ${t("Cartao.Duat")}`);
-    if (p.bonus) partes.push(`+${p.bonus} ${t("Cartao.Bonus")}`);
+    if (p.bonus) partes.push(p.nomeGanho ? `+1 ${t("Cartao.NomeGanho")} «${esc(p.nomeGanho)}»` : `+${p.bonus} ${t("Cartao.Bonus")}`);
     if (p.cortados) partes.push(`${t("Cartao.Teto")} ${p.teto}`);
     if (p.arranhoes) partes.push(`−${p.arranhoes} ${t("Cartao.Arranhao")}`);
     if (p.ferida) partes.push(`−1 ${t("Cartao.Ferida")}`);

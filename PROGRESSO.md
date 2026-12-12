@@ -10,7 +10,7 @@ Regras: `claude/00_BASE_BIGODES.md` e `sistema/regras_v08.md`, no projeto Bigode
 | F0 · Preparação | feita em 12/12: manifesto, arquivo de regras, sistema instalável. Falta: Base atualizada (VTT reaberto) |
 | F1 · A Pesagem | feita e testada pelo André em 12/12 (Forge): pares, sobras, Contrapesos, tokens, Apagamento e Hora da Serpente conferidos. 0.1.2: ankh como ícone, dicas acima dos botões, pool "2 + pontos" |
 | F2 · Ficha, frente | adiantada em 12/12: ficha do gato com atributos, Ka, Ib, Apagamento, Culto, Humano. Falta revisão visual |
-| F3 · Ficha, verso | a fazer: Nomes Ganhos, Carregados, Marcas, inventário, Bênçãos, Maldições, Qualidades e Defeitos (Items) |
+| F3 · Ficha, verso | feita em 12/12 (0.2.0): abas Frente/Verso; Nomes Ganhos (3, com "usado" e invocação na janela da Pesagem), Nomes Esquecidos, coleira e boca, Qualidades, Defeitos, Bênçãos, Maldições e rituais como Items arrastáveis; Marcas (3) e Carregados (7, com riscado); botão Nova sessão; conferência da Balança da Criação e dos limites. **Falta o teste do André** |
 | F4 · Criaturas e Humanos | começada: ficha de criatura e rolagem. Faltam ferimentos aplicados, Humano como PNJ, testes opostos |
 | F5 · Painel e Pote | a fazer: painel do Grande Escriba, vaso do Pote à vista dos jogadores (racha em 50% e 80%) |
 | F6 · Julgamento e Dons | a fazer |

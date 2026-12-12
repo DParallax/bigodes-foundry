@@ -4,8 +4,8 @@
  */
 import { REGRAS } from "./module/regras.mjs";
 import * as Pesagem from "./module/pesagem.mjs";
-import { GatoData, CriaturaData } from "./module/modelos.mjs";
-import { FichaGato, FichaCriatura } from "./module/fichas.mjs";
+import { GatoData, CriaturaData, QualidadeData, DefeitoData, BencaoData, MaldicaoData, ObjetoData, RitualData } from "./module/modelos.mjs";
+import { FichaGato, FichaCriatura, FichaItem } from "./module/fichas.mjs";
 import { SISTEMA, registrarConfiguracoes, planoAtual } from "./module/configuracoes.mjs";
 import { pesarAtributo, pesarLivre, rolarCriatura, ativarCartao } from "./module/rolagem.mjs";
 import { registrarBalanca, estadoDaBalanca } from "./module/balanca.mjs";
@@ -15,6 +15,10 @@ Hooks.once("init", () => {
 
   CONFIG.Actor.dataModels.gato = GatoData;
   CONFIG.Actor.dataModels.criatura = CriaturaData;
+  Object.assign(CONFIG.Item.dataModels, {
+    qualidade: QualidadeData, defeito: DefeitoData, bencao: BencaoData,
+    maldicao: MaldicaoData, objeto: ObjetoData, ritual: RitualData
+  });
   CONFIG.Actor.trackableAttributes = {
     gato: { bar: ["ka"], value: ["ib", "apagamento"] },
     criatura: { bar: ["vigor"], value: ["dados"] }
@@ -25,6 +29,13 @@ Hooks.once("init", () => {
   try { Config.unregisterSheet(Actor, "core", FichaPadrao); } catch (e) { /* nada a remover */ }
   Config.registerSheet(Actor, SISTEMA, FichaGato, { types: ["gato"], makeDefault: true, label: "Ficha do Gato" });
   Config.registerSheet(Actor, SISTEMA, FichaCriatura, { types: ["criatura"], makeDefault: true, label: "Ficha da Criatura" });
+
+  const FichaItemPadrao = foundry.appv1?.sheets?.ItemSheet ?? foundry.applications.sheets.ItemSheetV2;
+  try { Config.unregisterSheet(Item, "core", FichaItemPadrao); } catch (e) { /* nada a remover */ }
+  Config.registerSheet(Item, SISTEMA, FichaItem, { makeDefault: true, label: "Ficha do Bigodes" });
+
+  const carregar = foundry.applications.handlebars?.loadTemplates ?? globalThis.loadTemplates;
+  carregar(["systems/bigodes/templates/item-linha.hbs"]);
 
   registrarConfiguracoes();
 

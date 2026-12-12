@@ -1,0 +1,30 @@
+<div class="folha tipo-{{tipo}}">
+  <header class="cabecalho">
+    <img class="retrato pequeno" src="{{item.img}}" alt="{{item.name}}" data-action="editImage" data-edit="img">
+    <div class="identidade">
+      <span class="tipo">{{tipoRotulo}}</span>
+      <input class="nome" type="text" name="name" value="{{item.name}}" {{#unless editavel}}disabled{{/unless}}>
+    </div>
+  </header>
+  <div class="corpo">
+    <div class="linha">
+      {{#if e.qualidade}}<label>{{localize "BIGODES.Item.Pontos"}}<select name="system.pontos" data-dtype="Number">{{selectOptions opcoes.pontos selected=system.pontos}}</select></label>{{/if}}
+      {{#if e.defeito}}
+        <label>{{localize "BIGODES.Item.Pontos"}}<select name="system.pontos" data-dtype="Number">{{selectOptions opcoes.pontos selected=system.pontos}}</select></label>
+        <label class="marcar"><input type="checkbox" name="system.grande" {{checked system.grande}}> {{localize "BIGODES.Item.Grande"}}</label>
+      {{/if}}
+      {{#if e.bencao}}
+        <label>{{localize "BIGODES.Item.Deus"}}<input type="text" name="system.deus" value="{{system.deus}}"></label>
+        <label>{{localize "BIGODES.Item.Frequencia"}}<input type="text" name="system.frequencia" value="{{system.frequencia}}" placeholder="1×/sessão"></label>
+      {{/if}}
+      {{#if e.maldicao}}<label>{{localize "BIGODES.Item.Familia"}}<select name="system.familia">{{selectOptions opcoes.familia selected=system.familia}}</select></label>{{/if}}
+      {{#if e.objeto}}<label>{{localize "BIGODES.Item.Lugar"}}<select name="system.lugar">{{selectOptions opcoes.lugar selected=system.lugar}}</select></label>{{/if}}
+      {{#if e.ritual}}
+        <label>{{localize "BIGODES.Item.Circulo"}}<select name="system.circulo" data-dtype="Number">{{selectOptions opcoes.circulo selected=system.circulo}}</select></label>
+        <label>{{localize "BIGODES.Item.Componente"}}<input type="text" name="system.componente" value="{{system.componente}}"></label>
+      {{/if}}
+    </div>
+    <label><span class="termo">{{localize "BIGODES.Item.Efeito"}}</span><textarea name="system.efeito" rows="6">{{system.efeito}}</textarea></label>
+    {{#if e.maldicao}}<label><span class="termo">{{localize "BIGODES.Item.Quebra"}}</span><textarea name="system.quebra" rows="3" placeholder="{{localize 'BIGODES.Item.QuebraDica'}}">{{system.quebra}}</textarea></label>{{/if}}
+  </div>
+</div>

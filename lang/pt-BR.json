@@ -3,6 +3,14 @@
     "Actor": {
       "gato": "Gato",
       "criatura": "Criatura"
+    },
+    "Item": {
+      "qualidade": "Qualidade",
+      "defeito": "Defeito",
+      "bencao": "Bênção",
+      "maldicao": "Maldição",
+      "objeto": "Item",
+      "ritual": "Ritual"
     }
   },
   "BIGODES": {
@@ -13,7 +21,11 @@
       "rekh": "Rekh",
       "akhu": "Akhu"
     },
-    "Plano": { "kemet": "Kemet", "duat": "Duat", "ambos": "Kemet e Duat" },
+    "Plano": {
+      "kemet": "Kemet",
+      "duat": "Duat",
+      "ambos": "Kemet e Duat"
+    },
     "Grau": {
       "falha": "Falha",
       "normal": "Normal",
@@ -21,16 +33,34 @@
       "divina": "Divina",
       "mistico": "Místico"
     },
-    "Natureza": { "isefet": "Criatura de Isefet", "neutra": "Criatura neutra", "maat": "Criatura de Maat" },
-    "Culto": { "bastet": "Bastet", "horus": "Hórus", "sekhmet": "Sekhmet", "thoth": "Thoth", "anubis": "Anúbis" },
+    "Natureza": {
+      "isefet": "Criatura de Isefet",
+      "neutra": "Criatura neutra",
+      "maat": "Criatura de Maat"
+    },
+    "Culto": {
+      "bastet": "Bastet",
+      "horus": "Hórus",
+      "sekhmet": "Sekhmet",
+      "thoth": "Thoth",
+      "anubis": "Anúbis"
+    },
     "Degrau": {
       "1": "1 · Wab, o Puro",
       "2": "2 · It-netjer, Pai do Deus",
       "3": "3 · Hem-netjer, Servo do Deus",
       "4": "4 · Hem-netjer tepy, Primeiro Servo"
     },
-    "Idade": { "Filhote": "Filhote", "Adulto": "Adulto", "Velho": "Velho" },
-    "Ren": { "Frase": "A Frase", "Voto": "O Voto", "Marca": "A Marca" },
+    "Idade": {
+      "Filhote": "Filhote",
+      "Adulto": "Adulto",
+      "Velho": "Velho"
+    },
+    "Ren": {
+      "Frase": "A Frase",
+      "Voto": "O Voto",
+      "Marca": "A Marca"
+    },
     "Ficha": {
       "Nome": "Nome",
       "RenOriginal": "Ren Original",
@@ -61,7 +91,9 @@
       "NomeHumano": "Nome",
       "Oficio": "Ofício",
       "HumanoDica": "Três linhas, temperamento, segredo, fio de perigo",
-      "Notas": "Notas"
+      "Notas": "Notas",
+      "Frente": "Frente",
+      "Verso": "Verso"
     },
     "Criatura": {
       "Natureza": "Natureza",
@@ -84,7 +116,9 @@
       "FormaDuat": "Forma do Duat (+1; +2 no patrono)",
       "Arranhao": "Arranhões: −{n}",
       "Ferida": "Ferida: −1",
-      "Rolar": "Pesar"
+      "Rolar": "Pesar",
+      "NomeGanho": "Invocar um Nome Ganho",
+      "NomeGanhoDica": "+1 dado numa ação que repita o feito (1×/sessão cada). Conta como o bônus do teste."
     },
     "Cartao": {
       "Titulo": "A Pesagem",
@@ -117,7 +151,8 @@
       "RerolarDado": "Dado",
       "RerolarDadoDica": "Re-rolar o dado escolhido",
       "RerolarSobras": "Sobras",
-      "RerolarSobrasDica": "Re-rolar todos os dados sem par (Contrapesos, Ren Original)"
+      "RerolarSobrasDica": "Re-rolar todos os dados sem par (Contrapesos, Ren Original)",
+      "NomeGanho": "Nome Ganho"
     },
     "Aviso": {
       "SelecioneDado": "Clique primeiro num dado do cartão.",
@@ -155,6 +190,70 @@
       "TokensDica": "Tokens do Grande Escriba para gastar no menu de 1, 3 e 5.",
       "Contrapesos": "Contrapesos",
       "ContrapesosDica": "O prato de Maat do bando. Zera entre aventuras."
+    },
+    "Familia": {
+      "tumba": "Tumba",
+      "nome": "Nome",
+      "corpo": "Corpo",
+      "alma": "Alma",
+      "lingua": "Língua"
+    },
+    "Lugar": {
+      "coleira": "Coleira",
+      "boca": "Boca ou pelo",
+      "guardado": "Guardado (fora do gato)"
+    },
+    "NovoItem": {
+      "qualidade": "Nova Qualidade",
+      "defeito": "Novo Defeito",
+      "bencao": "Nova Bênção",
+      "maldicao": "Nova Maldição",
+      "objeto": "Novo item",
+      "ritual": "Novo ritual"
+    },
+    "Item": {
+      "Pontos": "Pontos",
+      "Grande": "Grande Defeito (exclusivo)",
+      "Deus": "Deus que concede",
+      "Frequencia": "Frequência",
+      "Familia": "Família",
+      "Lugar": "Onde o gato leva",
+      "Circulo": "Círculo",
+      "Componente": "Componente",
+      "Efeito": "Efeito",
+      "Quebra": "Quebra",
+      "QuebraDica": "Sempre um ato, nunca um teste"
+    },
+    "Verso": {
+      "NomesGanhos": "Nomes Ganhos",
+      "NomesDica": "até 3 em uso · +1 dado 1×/sessão cada",
+      "Nome": "nome",
+      "Feito": "o feito que ele lembra",
+      "Usado": "usado",
+      "UsadoDica": "Já usado nesta sessão",
+      "NomesEsquecidos": "Nomes Esquecidos (riscados)",
+      "Inventario": "O que o gato carrega",
+      "InventarioDica": "1 na coleira + 1 na boca ou no pelo",
+      "Qualidades": "Qualidades",
+      "Defeitos": "Defeitos",
+      "Bencaos": "Bênçãos",
+      "Maldicoes": "Maldições",
+      "Rituais": "Rituais de Akhu",
+      "Balanca": "Balança da Criação (Qualidades × Defeitos)",
+      "Marcas": "Marcas",
+      "MarcasDica": "até 3 · uma nova apaga a mais antiga",
+      "Carregados": "Os Carregados",
+      "CarregadosDica": "até 7 · cada um re-rola 1 sobra no Julgamento",
+      "Riscado": "riscado",
+      "RiscadoDica": "Alma carregada que Isefet reclamou depois",
+      "Criar": "Criar",
+      "Editar": "Abrir",
+      "Apagar": "Apagar",
+      "ApagarPergunta": "Apagar {nome} da ficha?",
+      "Arraste": "Arraste uma carta ou crie com +",
+      "NovaSessao": "Nova sessão",
+      "NovaSessaoDica": "Libera os Nomes Ganhos, Bênçãos, rituais e itens marcados como usados",
+      "SessaoNova": "{nome} começa a sessão descansado."
     }
   }
 }

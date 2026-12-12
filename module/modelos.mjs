@@ -51,8 +51,25 @@ export class GatoData extends foundry.abstract.TypeDataModel {
         oficio: texto(),
         descricao: textoLongo()
       }),
+      nomesGanhos: new f.SchemaField(Object.fromEntries([1, 2, 3].map(n => [`n${n}`, new f.SchemaField({
+        nome: texto(),
+        feito: texto(),
+        usado: new f.BooleanField({ initial: false })
+      })]))),
+      nomesEsquecidos: textoLongo(),
+      carregados: new f.SchemaField(Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map(n => [`c${n}`, new f.SchemaField({
+        nome: texto(),
+        riscado: new f.BooleanField({ initial: false })
+      })]))),
+      marcas: new f.SchemaField(Object.fromEntries([1, 2, 3].map(n => [`m${n}`, texto()]))),
+      renDito: new f.BooleanField({ initial: false }),
       notas: textoLongo()
     };
+  }
+
+  /** Nomes Ganhos em uso, com o espaço de cada um. */
+  get nomesEmUso() {
+    return Object.entries(this.nomesGanhos).filter(([, n]) => n.nome.trim()).map(([chave, n]) => ({ chave, ...n }));
   }
 
   /** Atributo do patrono, ou null. */
@@ -92,8 +109,70 @@ export class GatoData extends foundry.abstract.TypeDataModel {
     } else {
       for (const a of REGRAS.atributos) if (this.atributos[a].pontos > REGRAS.pontos.patronoMax) avisos.push(`${a} passa do máximo.`);
     }
+    return avisos.concat(this.avisosDoVerso);
+  }
+
+  /** Conferências do verso: Balança da Criação, cartas e rituais. */
+  get avisosDoVerso() {
+    const avisos = [];
+    const itens = this.parent?.items;
+    if (!itens) return avisos;
+    const soma = tipo => itens.filter(i => i.type === tipo).reduce((s, i) => s + (i.system.pontos ?? 0), 0);
+    const q = soma("qualidade"), d = soma("defeito");
+    if (q !== d) avisos.push(`Balança da Criação: Qualidades somam ${q} e Defeitos somam ${d}; os dois lados devem ser iguais.`);
+    if (q > 7 || d > 7) avisos.push("Balança da Criação: no máximo 7 pontos de cada lado.");
+    const grandes = itens.filter(i => i.type === "defeito" && i.system.grande);
+    if (grandes.length > 1) avisos.push("Sete-Inteiras e Sem-Balança não podem ser tomados juntos.");
+    const conta = tipo => itens.filter(i => i.type === tipo).length;
+    if (conta("bencao") > 3) avisos.push("Um gato carrega no máximo 3 Bênçãos.");
+    if (conta("maldicao") > 2) avisos.push("A 3ª Maldição não pega: Ammit fica sabendo do seu nome.");
+    const akhu = this.atributos.akhu.pontos;
+    const extra = itens.some(i => i.type === "qualidade" && /kheri-heb/i.test(i.name)) ? 2 : 0;
+    const rituais = itens.filter(i => i.type === "ritual");
+    if (rituais.length > akhu + extra) avisos.push(`Rituais: o gato sabe ${akhu + extra} (pontos em Akhu${extra ? " + Kheri-heb" : ""}) e tem ${rituais.length}.`);
+    if (rituais.some(r => r.system.circulo > akhu)) avisos.push(`Rituais: só até o Círculo ${akhu} (igual aos pontos em Akhu).`);
+    for (const lugar of ["coleira", "boca"]) {
+      if (itens.filter(i => i.type === "objeto" && i.system.lugar === lugar).length > 1) avisos.push(`Só cabe 1 item ${lugar === "coleira" ? "na coleira" : "na boca ou no pelo"}.`);
+    }
     return avisos;
   }
+}
+
+/* -------------------------------------------- */
+/*  Itens (cartas, Qualidades, Defeitos, rituais) */
+/* -------------------------------------------- */
+
+const efeito = () => ({ efeito: textoLongo() });
+const uso = () => ({ usado: new f.BooleanField({ initial: false }) });
+
+export class QualidadeData extends foundry.abstract.TypeDataModel {
+  static defineSchema() { return { pontos: inteiro(1, { min: 1, max: 3 }), ...efeito() }; }
+}
+export class DefeitoData extends foundry.abstract.TypeDataModel {
+  static defineSchema() { return { pontos: inteiro(1, { min: 1, max: 3 }), grande: new f.BooleanField({ initial: false }), ...efeito() }; }
+}
+export class BencaoData extends foundry.abstract.TypeDataModel {
+  static defineSchema() { return { deus: texto(), frequencia: texto(), ...efeito(), ...uso() }; }
+}
+export class MaldicaoData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      familia: new f.StringField({ required: true, initial: "tumba", choices: { tumba: "BIGODES.Familia.tumba", nome: "BIGODES.Familia.nome", corpo: "BIGODES.Familia.corpo", alma: "BIGODES.Familia.alma", lingua: "BIGODES.Familia.lingua" } }),
+      ...efeito(),
+      quebra: textoLongo()
+    };
+  }
+}
+export class ObjetoData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      lugar: new f.StringField({ required: true, initial: "guardado", choices: { coleira: "BIGODES.Lugar.coleira", boca: "BIGODES.Lugar.boca", guardado: "BIGODES.Lugar.guardado" } }),
+      ...efeito(), ...uso()
+    };
+  }
+}
+export class RitualData extends foundry.abstract.TypeDataModel {
+  static defineSchema() { return { circulo: inteiro(1, { min: 1, max: 4 }), componente: texto(), ...efeito(), ...uso() }; }
 }
 
 /* -------------------------------------------- */

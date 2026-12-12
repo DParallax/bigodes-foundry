@@ -151,3 +151,46 @@
 /* Caixas de marcar: a aparência nativa, na cor de Maat (o tema escuro do Foundry as pintava de preto) */
 .bigodes.ficha input[type=checkbox] { appearance: auto; -webkit-appearance: checkbox; width: 16px; height: 16px; margin: 0; background: none; border: none; accent-color: var(--bg-maat); }
 .bigodes.ficha input[type=checkbox]::before, .bigodes.ficha input[type=checkbox]::after { content: none; display: none; }
+
+/* ---------- Abas da ficha ---------- */
+.bigodes.ficha .abas { display: flex; gap: 2px; padding: 0 12px; background: var(--bg-umbra); border-bottom: 2px solid var(--bg-ouro); }
+.bigodes.ficha .abas button { flex: 0 0 auto; width: auto; padding: 2px 16px; border: none; border-radius: 6px 6px 0 0; background: rgba(244,235,217,.12); color: #d9cdb2; font-family: var(--bg-titulo); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+.bigodes.ficha .abas button.ativa { background: var(--bg-ouro); color: var(--bg-umbra); font-weight: 700; }
+.bigodes.ficha .abas button.sessao { margin-left: auto; background: transparent; text-transform: none; letter-spacing: 0; }
+
+/* ---------- Verso ---------- */
+.bigodes.ficha h3 { font-family: var(--bg-titulo); text-transform: uppercase; letter-spacing: .06em; font-size: 11px; color: var(--bg-sepia-clara); border: none; margin: 4px 0; display: flex; gap: 6px; }
+.bigodes.ficha h2 .criar, .bigodes.ficha h3 a { color: var(--bg-ouro); }
+.bigodes.ficha .nome-ganho { align-items: center; margin-bottom: 4px; }
+.bigodes.ficha .nome-ganho .numero { font-family: var(--bg-titulo); font-weight: 700; color: var(--bg-ouro); width: 14px; }
+.bigodes.ficha .nome-ganho input[type=text]:first-of-type { flex: 1; }
+.bigodes.ficha .nome-ganho input[type=text] { flex: 1.4; }
+.bigodes.ficha label.usado, .bigodes.ficha .carregado label, .bigodes.ficha label.marcar { flex: 0 0 auto; flex-direction: row; align-items: center; gap: 4px; text-transform: none; }
+.bigodes.ficha .usado input[type=text] { opacity: .6; }
+.bigodes.ficha .riscado input[type=text], .bigodes.ficha textarea.riscado { text-decoration: line-through; text-decoration-color: var(--bg-isefet); }
+.bigodes.ficha textarea.riscado { color: var(--bg-sepia-clara); }
+.bigodes.ficha .carregado { align-items: center; margin-bottom: 3px; }
+.bigodes.ficha .bloco.grade-2 input[type=text] { margin-bottom: 3px; width: 100%; }
+.bigodes.ficha ol.itens { list-style: none; margin: 0; padding: 0; }
+.bigodes.ficha ol.itens li { display: flex; align-items: center; gap: 8px; padding: 3px 4px; border-bottom: 1px dotted rgba(59,47,30,.25); }
+.bigodes.ficha ol.itens li.vazio { color: var(--bg-sepia-clara); font-style: italic; font-size: 12px; }
+.bigodes.ficha ol.itens li img { width: 28px; height: 28px; border: 1px solid var(--bg-ouro); border-radius: 4px; object-fit: cover; }
+.bigodes.ficha ol.itens .texto { flex: 1; display: flex; flex-direction: column; cursor: pointer; min-width: 0; }
+.bigodes.ficha ol.itens .nome { font-weight: 700; }
+.bigodes.ficha ol.itens .pontos { font-weight: 400; color: var(--bg-sepia-clara); }
+.bigodes.ficha ol.itens .resumo { font-size: 11px; color: var(--bg-sepia-clara); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bigodes.ficha ol.itens li.usado .texto { opacity: .55; }
+.bigodes.ficha ol.itens a { color: var(--bg-sepia-clara); }
+.bigodes.ficha ol.itens a.uso.marcado { color: var(--bg-maat); }
+.bigodes.ficha .lista-maldicao ol.itens li img { border-color: var(--bg-isefet); }
+.bigodes.ficha .vaga { border: 1px dashed var(--bg-sepia-clara); border-radius: 6px; padding: 4px 8px; }
+.bigodes.ficha .balanca-criacao { text-align: right; font-size: 12px; color: var(--bg-maat); font-weight: 700; margin: 4px 0; }
+.bigodes.ficha .balanca-criacao.desequilibrada { color: var(--bg-sepia-clara); }
+
+/* ---------- Ficha de item ---------- */
+.bigodes.ficha-item .retrato.pequeno { width: 64px; height: 64px; border-radius: 8px; }
+.bigodes.ficha-item .tipo { font-family: var(--bg-titulo); text-transform: uppercase; letter-spacing: .1em; font-size: 11px; color: var(--bg-ouro); }
+.bigodes.ficha-item .corpo { padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.bigodes.ficha-item .tipo-maldicao .cabecalho { border-bottom: 4px solid var(--bg-isefet); }
+.bigodes.ficha-item .tipo-bencao .cabecalho { border-bottom: 4px solid var(--bg-maat); }
+.bigodes.janela-pesagem .dica { font-size: 11px; color: var(--bg-sepia-clara); margin: 0; }
