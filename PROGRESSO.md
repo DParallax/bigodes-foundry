@@ -17,6 +17,11 @@ Regras: `claude/00_BASE_BIGODES.md` e `sistema/regras_v08.md`, no projeto Bigode
 | F7 · Mesa de teste | a fazer |
 | F8 · Tema do Bigodes | pedido do André em 12/12, depois do teste atual: o Foundry inteiro com a cara do Bigodes (paleta oficial, títulos sans-serif em caixa-alta, barra lateral, chat, tela de entrada e pausa) usando as imagens que já existem (ilustrações do livro, Fastplay, arte dos mapas). Apep nunca como animal |
 
+## Compêndios
+
+- **No sistema (público):** Qualidades e Defeitos, 35 + 34, gerados de `sistema/qualidades_e_defeitos.md` com as correções da v0.8 (`tools/gerar-qualidades.py`, depois `node tools/compilar-packs.mjs <foundryvtt-cli>`).
+- **Fora do repositório público:** os três baralhos (Bênçãos, Maldições, Itens) ficam no módulo privado **Bigodes: Pacote VTT** (`bigodes-pacote-vtt`), entregue em zip. Fonte e gerador em `/mnt/project-files/foundry/pacote-vtt/` no projeto. Decisão do André em 12/12: cartas são conteúdo pago e não entram no repo público.
+
 ## Decisões técnicas
 
 - **Versões:** `compatibility.minimum` 13, `verified` 14. Só ApplicationV2 e TypeDataModel; nada de AppV1.
