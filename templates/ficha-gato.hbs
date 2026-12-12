@@ -1,0 +1,106 @@
+<div class="folha">
+  {{!-- CABEÇALHO: retrato, nomes e culto --}}
+  <header class="cabecalho">
+    <img class="retrato" src="{{actor.img}}" alt="{{actor.name}}" data-action="editImage" data-edit="img">
+    <div class="identidade">
+      <input class="nome" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'BIGODES.Ficha.Nome'}}" {{#unless editavel}}disabled{{/unless}}>
+      <div class="cartucho">
+        <label>{{localize "BIGODES.Ficha.RenOriginal"}}</label>
+        <input type="text" name="system.ren.curto" value="{{system.ren.curto}}" placeholder="{{localize 'BIGODES.Ficha.RenCurto'}}">
+        <input type="text" name="system.ren.inteiro" value="{{system.ren.inteiro}}" placeholder="{{localize 'BIGODES.Ficha.RenInteiro'}}">
+        <select name="system.ren.forma">{{selectOptions opcoes.forma selected=system.ren.forma}}</select>
+      </div>
+      <div class="linha">
+        <label>{{localize "BIGODES.Ficha.NomeDoGato"}}<input type="text" name="system.nomeDoGato" value="{{system.nomeDoGato}}"></label>
+        <label>{{localize "BIGODES.Ficha.Idade"}}<select name="system.idade">{{selectOptions opcoes.idade selected=system.idade}}</select></label>
+      </div>
+      <div class="linha">
+        <label>{{localize "BIGODES.Ficha.Culto"}}<select name="system.culto.patrono">{{selectOptions opcoes.patrono selected=system.culto.patrono}}</select></label>
+        <label>{{localize "BIGODES.Ficha.Degrau"}}<select name="system.culto.degrau">{{selectOptions opcoes.degrau selected=system.culto.degrau}}</select></label>
+      </div>
+    </div>
+  </header>
+
+  <div class="corpo">
+    {{!-- IB: a balança do coração --}}
+    <section class="bloco ib">
+      <h2><span class="termo">{{localize "BIGODES.Ficha.Ib"}}</span></h2>
+      <div class="balanca-ib">
+        <span class="polo maat">Maat</span>
+        {{#each ib}}
+        <button type="button" class="casa {{lado}} {{#if atual}}atual{{/if}} {{#if extremo}}extremo{{/if}}" data-action="marcarIb" data-v="{{v}}" data-tooltip="{{v}}">{{#if atual}}♥{{/if}}</button>
+        {{/each}}
+        <span class="polo isefet">Isefet</span>
+      </div>
+    </section>
+
+    {{!-- OS CINCO ATRIBUTOS --}}
+    <section class="bloco atributos">
+      <h2>{{localize "BIGODES.Ficha.Atributos"}} <span class="contagem">{{pontosTotais}} {{localize "BIGODES.Ficha.Pontos"}} · {{planoRotulo}}</span></h2>
+      <div class="medalhoes">
+        {{#each atributos}}
+        <div class="medalhao {{#if patrono}}patrono{{/if}} {{#if penalizado}}penalizado{{/if}}">
+          <div class="nome-atributo">{{rotulo}}{{#if patrono}} <span class="ankh" data-tooltip="{{localize 'BIGODES.Ficha.Patrono'}}">☥</span>{{/if}}</div>
+          <div class="parte-do-corpo">{{corpo}}</div>
+          <input type="number" name="{{campo}}" value="{{pontos}}" min="0" max="6" data-tooltip="{{localize 'BIGODES.Ficha.Pontos'}}">
+          <button type="button" class="pesar" data-action="pesar" data-atributo="{{chave}}" data-tooltip="{{localize 'BIGODES.Ficha.PesarDica'}}">
+            {{dados}} <i class="fa-solid fa-dice-six"></i>
+          </button>
+        </div>
+        {{/each}}
+      </div>
+      {{#if avisos.length}}
+      <ul class="avisos">{{#each avisos}}<li>{{this}}</li>{{/each}}</ul>
+      {{/if}}
+    </section>
+
+    {{!-- KA, APAGAMENTO E FERIMENTOS --}}
+    <section class="bloco vidas">
+      <div class="ka">
+        <h2><span class="termo">{{localize "BIGODES.Ficha.Ka"}}</span> <span class="contagem">{{system.ka.value}}/{{system.ka.max}}</span></h2>
+        <div class="ankhs">
+          {{#each ka}}<button type="button" class="vida {{#if viva}}viva{{else}}queimada{{/if}}" data-action="marcarKa" data-n="{{n}}">☥</button>{{/each}}
+        </div>
+        <button type="button" class="fatal" data-action="queimarKa">{{localize "BIGODES.Ficha.QueimarKa"}}</button>
+      </div>
+      <div class="apagamento">
+        <h2 class="isefet">{{localize "BIGODES.Ficha.Apagamento"}}</h2>
+        <div class="caixas">
+          {{#each apagamento}}<button type="button" class="caixa {{#if marcada}}marcada{{/if}}" data-action="marcarApagamento" data-n="{{n}}" {{#if nome}}data-tooltip="{{nome}}"{{/if}}></button>{{/each}}
+        </div>
+      </div>
+      <div class="ferimentos">
+        <h2>{{localize "BIGODES.Ficha.Ferimentos"}}</h2>
+        <label>{{localize "BIGODES.Ficha.Arranhoes"}} <input type="number" name="system.ferimentos.arranhoes" value="{{system.ferimentos.arranhoes}}" min="0" max="9"></label>
+        <label><input type="checkbox" name="system.ferimentos.feridaNeferu" {{checked system.ferimentos.feridaNeferu}}> {{localize "BIGODES.Ficha.FeridaNeferu"}}</label>
+        <label><input type="checkbox" name="system.ferimentos.feridaNakht" {{checked system.ferimentos.feridaNakht}}> {{localize "BIGODES.Ficha.FeridaNakht"}}</label>
+      </div>
+    </section>
+
+    {{!-- CULTO --}}
+    <section class="bloco culto">
+      <h2>{{localize "BIGODES.Ficha.Culto"}}{{#if juramento}} · <span class="ouro">{{localize "BIGODES.Ficha.Juramento"}}</span>{{/if}}</h2>
+      <div class="grade-2">
+        <label><span class="termo">{{localize "BIGODES.Ficha.Voto"}}</span><textarea name="system.culto.voto" rows="2">{{system.culto.voto}}</textarea></label>
+        <label><span class="termo">{{localize "BIGODES.Ficha.Tabu"}}</span><textarea name="system.culto.tabu" rows="2">{{system.culto.tabu}}</textarea></label>
+        <label><span class="termo">{{localize "BIGODES.Ficha.Dom"}}</span><textarea name="system.culto.dom" rows="3">{{system.culto.dom}}</textarea></label>
+        <label>{{localize "BIGODES.Ficha.Interditos"}}<textarea name="system.culto.interditos" rows="3">{{system.culto.interditos}}</textarea></label>
+      </div>
+    </section>
+
+    {{!-- HUMANO --}}
+    <section class="bloco humano">
+      <h2>{{localize "BIGODES.Ficha.Humano"}}</h2>
+      <div class="linha">
+        <label>{{localize "BIGODES.Ficha.NomeHumano"}}<input type="text" name="system.humano.nome" value="{{system.humano.nome}}"></label>
+        <label>{{localize "BIGODES.Ficha.Oficio"}}<input type="text" name="system.humano.oficio" value="{{system.humano.oficio}}"></label>
+      </div>
+      <textarea name="system.humano.descricao" rows="3" placeholder="{{localize 'BIGODES.Ficha.HumanoDica'}}">{{system.humano.descricao}}</textarea>
+    </section>
+
+    <section class="bloco notas">
+      <h2>{{localize "BIGODES.Ficha.Notas"}}</h2>
+      <textarea name="system.notas" rows="4">{{system.notas}}</textarea>
+    </section>
+  </div>
+</div>

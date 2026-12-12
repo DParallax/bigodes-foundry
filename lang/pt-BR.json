@@ -1,0 +1,159 @@
+{
+  "TYPES": {
+    "Actor": {
+      "gato": "Gato",
+      "criatura": "Criatura"
+    }
+  },
+  "BIGODES": {
+    "Atributo": {
+      "neferu": "Neferu",
+      "sia": "Sia",
+      "nakht": "Nakht",
+      "rekh": "Rekh",
+      "akhu": "Akhu"
+    },
+    "Plano": { "kemet": "Kemet", "duat": "Duat", "ambos": "Kemet e Duat" },
+    "Grau": {
+      "falha": "Falha",
+      "normal": "Normal",
+      "dificil": "Difícil",
+      "divina": "Divina",
+      "mistico": "Místico"
+    },
+    "Natureza": { "isefet": "Criatura de Isefet", "neutra": "Criatura neutra", "maat": "Criatura de Maat" },
+    "Culto": { "bastet": "Bastet", "horus": "Hórus", "sekhmet": "Sekhmet", "thoth": "Thoth", "anubis": "Anúbis" },
+    "Degrau": {
+      "1": "1 · Wab, o Puro",
+      "2": "2 · It-netjer, Pai do Deus",
+      "3": "3 · Hem-netjer, Servo do Deus",
+      "4": "4 · Hem-netjer tepy, Primeiro Servo"
+    },
+    "Idade": { "Filhote": "Filhote", "Adulto": "Adulto", "Velho": "Velho" },
+    "Ren": { "Frase": "A Frase", "Voto": "O Voto", "Marca": "A Marca" },
+    "Ficha": {
+      "Nome": "Nome",
+      "RenOriginal": "Ren Original",
+      "RenCurto": "forma curta",
+      "RenInteiro": "forma inteira",
+      "NomeDoGato": "Nome do Gato (dado pelo Humano)",
+      "Idade": "Idade",
+      "Culto": "Culto",
+      "Degrau": "Degrau",
+      "Ib": "Ib",
+      "Atributos": "Atributos",
+      "Pontos": "pontos",
+      "Patrono": "Atributo do patrono",
+      "PesarDica": "Pesar (Shift+clique rola sem a janela)",
+      "Ka": "Ka",
+      "QueimarKa": "Golpe Fatal: queimar 1 Ka",
+      "Apagamento": "Apagamento",
+      "Ferimentos": "Ferimentos",
+      "Arranhoes": "Arranhões",
+      "FeridaNeferu": "Ferida (−1 em Neferu)",
+      "FeridaNakht": "Ferida (−1 em Nakht)",
+      "Juramento": "Ponto do Juramento",
+      "Voto": "Voto",
+      "Tabu": "Tabu",
+      "Dom": "Dom",
+      "Interditos": "Interditos",
+      "Humano": "Humano",
+      "NomeHumano": "Nome",
+      "Oficio": "Ofício",
+      "HumanoDica": "Três linhas, temperamento, segredo, fio de perigo",
+      "Notas": "Notas"
+    },
+    "Criatura": {
+      "Natureza": "Natureza",
+      "Plano": "Plano",
+      "Dados": "Dados",
+      "Vigor": "Vigor",
+      "Rolar": "Rolar",
+      "Pilar": "Pilar que ataca",
+      "PilarDica": "Ka, Ib, Ren, corpo adormecido, mudez, medo da Pesagem",
+      "Talento": "Talento",
+      "Fraqueza": "Fraqueza",
+      "LeDuplicatas": "Lê ao contrário: duplicatas são sucessos.",
+      "LePares": "Busca pares de 7, como os gatos.",
+      "PrecisaFraqueza": "Criatura de Isefet com 6 ou mais dados sempre tem Fraqueza."
+    },
+    "Janela": {
+      "Titulo": "A Pesagem",
+      "Dificuldade": "Dificuldade",
+      "Bonus": "Bônus de +1 dado",
+      "FormaDuat": "Forma do Duat (+1; +2 no patrono)",
+      "Arranhao": "Arranhões: −{n}",
+      "Ferida": "Ferida: −1",
+      "Rolar": "Pesar"
+    },
+    "Cartao": {
+      "Titulo": "A Pesagem",
+      "TituloCriatura": "Rolagem",
+      "Livre": "Pesagem livre",
+      "Dados": "dados",
+      "Duat": "Duat",
+      "Bonus": "bônus",
+      "Teto": "teto",
+      "Arranhao": "Arranhão",
+      "Ferida": "Ferida",
+      "Equilibrio": "Equilíbrio",
+      "Equilibrios": "Equilíbrios",
+      "Sucesso": "sucesso",
+      "Sucessos": "sucessos",
+      "Passou": "passou",
+      "NaoPassou": "não passou",
+      "Token": "{n} token de Isefet para o Grande Escriba",
+      "Tokens": "{n} tokens de Isefet para o Grande Escriba",
+      "Contrapeso": "{n} Contrapeso no prato de Maat",
+      "Contrapesos": "{n} Contrapesos no prato de Maat",
+      "Apagamento": "2 ou mais 6 sem par: marque 1 caixa de Apagamento",
+      "Escolhido": "dado escolhido: não fala pela balança",
+      "Virado": "virado com Ka",
+      "Selecione": "Clique num dado para escolhê-lo.",
+      "Virar": "Virar com Ka",
+      "VirarDica": "Risque 1 Ka e vire o dado escolhido à face oposta (1× por rolagem)",
+      "AjustarDica": "Ajustar o dado escolhido em ±1: ele não fala pela balança",
+      "RerolarDado": "Dado",
+      "RerolarDadoDica": "Re-rolar o dado escolhido",
+      "RerolarSobras": "Sobras",
+      "RerolarSobrasDica": "Re-rolar todos os dados sem par (Contrapesos, Ren Original)"
+    },
+    "Aviso": {
+      "SelecioneDado": "Clique primeiro num dado do cartão.",
+      "KaJaUsado": "O Ka já virou um dado nesta rolagem.",
+      "SemGato": "Esta rolagem não pertence a um gato.",
+      "SemPermissao": "Você não controla este gato.",
+      "SemKa": "Não resta Ka.",
+      "SemSobras": "Não há sobras para re-rolar."
+    },
+    "Ka": {
+      "Fatal": "{nome} queima 1 Ka e fica de pé. Restam {n}."
+    },
+    "Julgamento": {
+      "Titulo": "A sétima queima",
+      "Texto": "{nome} queimou a última vida. O gato parte para o Julgamento."
+    },
+    "Apagamento": {
+      "NomeBorrao": "Borrão",
+      "NomePagina": "Página em Branco",
+      "Borrao": "{nome} chegou ao Borrão: apague uma lembrança menor.",
+      "PaginaEmBranco": "{nome} é uma Página em Branco: criaturas de Isefet o escolhem como alvo, e seus 6 sem par contam em dobro no Pote."
+    },
+    "Hora": {
+      "Titulo": "A Hora da Serpente",
+      "Texto": "O Pote transbordou. Algo muito ruim acontece, sem custar Ka."
+    },
+    "Config": {
+      "Plano": "Plano em vigor",
+      "PlanoDica": "Kemet (teto de 7 dados; 8 com o Juramento) ou Duat (teto de 9, Forma do Duat). Uma cena pode fixar o seu.",
+      "Jogadores": "Jogadores à mesa",
+      "JogadoresDica": "Define o limite do Pote da Sessão (5 × jogadores). 0 = contar os jogadores cadastrados.",
+      "Pote": "Pote da Sessão",
+      "PoteDica": "Marcas de 6 sem par nesta sessão. Ao chegar ao limite, vem a Hora da Serpente e o Pote zera.",
+      "Tokens": "Tokens de Isefet",
+      "TokensDica": "Tokens do Grande Escriba para gastar no menu de 1, 3 e 5.",
+      "Contrapesos": "Contrapesos",
+      "ContrapesosDica": "O prato de Maat do bando. Zera entre aventuras."
+    }
+  }
+}

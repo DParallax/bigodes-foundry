@@ -1,0 +1,39 @@
+# PROGRESSO · Bigodes no Foundry VTT
+
+Leia isto antes de qualquer etapa. Plano completo: "Bigodes Digital — Plano de Escopo" (Claude Doc, 12/11/2026).
+Regras: `claude/00_BASE_BIGODES.md` e `sistema/regras_v08.md`, no projeto Bigodes.
+
+## Estado
+
+| Etapa | Situação |
+|---|---|
+| F0 · Preparação | feita em 12/12: manifesto, arquivo de regras, sistema instalável. Falta: Base atualizada (VTT reaberto) |
+| F1 · A Pesagem | feita em 12/12: motor, cartão no chat, botões, balança. Simulação bate com a Base. **Falta o teste do André no Foundry** |
+| F2 · Ficha, frente | adiantada em 12/12: ficha do gato com atributos, Ka, Ib, Apagamento, Culto, Humano. Falta revisão visual |
+| F3 · Ficha, verso | a fazer: Nomes Ganhos, Carregados, Marcas, inventário, Bênçãos, Maldições, Qualidades e Defeitos (Items) |
+| F4 · Criaturas e Humanos | começada: ficha de criatura e rolagem. Faltam ferimentos aplicados, Humano como PNJ, testes opostos |
+| F5 · Painel e Pote | a fazer: painel do Grande Escriba, vaso do Pote à vista dos jogadores (racha em 50% e 80%) |
+| F6 · Julgamento e Dons | a fazer |
+| F7 · Mesa de teste | a fazer |
+
+## Decisões técnicas
+
+- **Versões:** `compatibility.minimum` 13, `verified` 14. Só ApplicationV2 e TypeDataModel; nada de AppV1.
+- **Hospedagem:** o André usa The Forge. Instalação por zip enquanto o repositório for privado; por manifesto quando ficar público.
+- **Uma regra, um lugar:** `module/regras.mjs`. O motor (`module/pesagem.mjs`) não depende do Foundry e serve também ao rolador gratuito.
+- **Quem conta a balança:** o cliente do Grande Escriba ativo (`module/balanca.mjs`), por diferença, a cada rolagem criada ou alterada. Estado em configurações do mundo: `pote`, `tokensIsefet`, `contrapesos`, `plano`, `jogadores`.
+- **Plano:** configuração do mundo; uma cena pode fixar o seu com `flags.bigodes.plano` (a interface para isso vem na F5).
+- **Grade:** 1 quadrado = 1/2 côvado (decisão de 19/11, mapas da Primeira Noite).
+
+## Leituras de regra que pedem confirmação do André
+
+1. **Duplicatas de criatura:** cada dado entra em uma duplicata só (três 4 = 1 sucesso). Bate com as probabilidades da Base, que só olham "ao menos 1".
+2. **Ordem do pool:** o teto corta primeiro e as penalidades (Arranhão, Ferida) vêm depois, para sempre morderem. Mínimo de 1 dado.
+3. **Dado escolhido e pares:** quando há escolha, o dado escolhido entra no par e o natural fica como sobra (e fala pela balança).
+4. **Arranhões somam:** dois Arranhões tiram 2 dados do próximo teste; depois do teste, somem.
+5. **Rolagens de criatura não alimentam a balança** (tokens, Pote, Contrapesos vêm só dos gatos).
+6. **Re-rolar sobras** não desconta Contrapesos sozinho: o bando paga à mão, até o painel da F5.
+
+## Simulação (12/12, 100 mil rolagens por linha)
+
+Todas as 16 probabilidades da Seção 2 da Base batem, e o Julgamento com 20 dados dá 6,96 × 6,09 e 66,0%. Rodar: `node tools/simular.mjs`.

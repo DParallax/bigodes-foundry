@@ -1,0 +1,29 @@
+<div class="folha natureza-{{system.natureza}}">
+  <header class="cabecalho">
+    <img class="retrato" src="{{actor.img}}" alt="{{actor.name}}" data-action="editImage" data-edit="img">
+    <div class="identidade">
+      <input class="nome" type="text" name="name" value="{{actor.name}}" {{#unless editavel}}disabled{{/unless}}>
+      <div class="linha">
+        <label>{{localize "BIGODES.Criatura.Natureza"}}<select name="system.natureza">{{selectOptions opcoes.natureza selected=system.natureza}}</select></label>
+        <label>{{localize "BIGODES.Criatura.Plano"}}<select name="system.plano">{{selectOptions opcoes.plano selected=system.plano}}</select></label>
+      </div>
+    </div>
+  </header>
+  <div class="corpo">
+    <section class="bloco numeros">
+      <label>{{localize "BIGODES.Criatura.Dados"}}<input type="number" name="system.dados" value="{{system.dados}}" min="1" max="12"></label>
+      <label>{{localize "BIGODES.Criatura.Vigor"}}
+        <span class="par-numeros"><input type="number" name="system.vigor.value" value="{{system.vigor.value}}" min="0"> / <input type="number" name="system.vigor.max" value="{{system.vigor.max}}" min="1"></span>
+      </label>
+      <button type="button" class="pesar" data-action="rolar">{{system.dados}} <i class="fa-solid fa-dice-six"></i> {{localize "BIGODES.Criatura.Rolar"}}</button>
+      <p class="leitura">{{leitura}}</p>
+    </section>
+    <section class="bloco">
+      <label>{{localize "BIGODES.Criatura.Pilar"}}<input type="text" name="system.pilar" value="{{system.pilar}}" placeholder="{{localize 'BIGODES.Criatura.PilarDica'}}"></label>
+      <label><span class="termo">{{localize "BIGODES.Criatura.Talento"}}</span><textarea name="system.talento" rows="3">{{system.talento}}</textarea></label>
+      <label><span class="termo">{{localize "BIGODES.Criatura.Fraqueza"}}</span><textarea name="system.fraqueza" rows="3">{{system.fraqueza}}</textarea></label>
+      {{#if precisaFraqueza}}<p class="avisos">{{localize "BIGODES.Criatura.PrecisaFraqueza"}}</p>{{/if}}
+      <label>{{localize "BIGODES.Ficha.Notas"}}<textarea name="system.notas" rows="4">{{system.notas}}</textarea></label>
+    </section>
+  </div>
+</div>
