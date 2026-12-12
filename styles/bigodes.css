@@ -294,34 +294,285 @@
   100% { opacity: 1; transform: scale(1); filter: none; }
 }
 
-/* ---------- F8 · Tema do Bigodes (liga e desliga nas configurações) ---------- */
-body.bigodes-tema .application .window-header,
-body.bigodes-tema .app .window-header {
-  background: var(--bg-umbra); color: var(--bg-papiro); border-bottom: 2px solid var(--bg-ouro);
+/* ---------- F8 · Tema do Bigodes (liga e desliga nas configurações) ----------
+ * Duas tintas: a moldura do Foundry (barra lateral, controles, menus) fica em Umbra com Ouro;
+ * as janelas e as mensagens ficam em Papiro com tinta Sépia, como o Fastplay.
+ * Os nomes das variáveis são os do próprio Foundry v13/v14. */
+html.bigodes-tema body {
+  --bdui-bg: #2E2417; --bdui-panel: #3B2F1E; --bdui-box: #46382A;
+  --bdui-text: #F4EBD9; --bdui-muted: #C9B590; --bdui-border: #C19A3D; --bdui-accent: #C19A3D;
+  --bdui-active: #1E6E68; --bdui-active-text: #F4EBD9; --bdui-scheme: dark;
 }
-body.bigodes-tema .application .window-header .window-title,
-body.bigodes-tema .app .window-header .window-title {
-  font-family: var(--bg-titulo); text-transform: uppercase; letter-spacing: .08em; font-size: 13px; color: var(--bg-ouro);
+html.bigodes-tema :is(.application:has(> .window-header), .app.window-app, .chat-message, .tour-center-step, #tooltip, .locked-tooltip, .journal-entry-page) {
+  --bdui-bg: #F4EBD9; --bdui-panel: #EADDC2; --bdui-box: #EFE3CB;
+  --bdui-text: #3B2F1E; --bdui-muted: #6B5A3E; --bdui-border: #C19A3D; --bdui-accent: #8A6A1F;
+  --bdui-active: #1E6E68; --bdui-active-text: #F4EBD9; --bdui-scheme: light;
 }
-body.bigodes-tema .application, body.bigodes-tema .app { border-color: var(--bg-ouro); }
-body.bigodes-tema #sidebar { --color-border-highlight: var(--bg-ouro); }
-body.bigodes-tema #sidebar-tabs, body.bigodes-tema #sidebar .tabs { border-color: var(--bg-ouro); }
-body.bigodes-tema #sidebar-tabs [aria-pressed="true"], body.bigodes-tema #sidebar-tabs .active { color: var(--bg-ouro); }
-body.bigodes-tema #sidebar h1, body.bigodes-tema #sidebar h2, body.bigodes-tema #sidebar h3,
-body.bigodes-tema .directory-header h3, body.bigodes-tema .folder-header h3 { font-family: var(--bg-titulo); text-transform: uppercase; letter-spacing: .06em; }
-body.bigodes-tema .chat-message { background: var(--bg-papiro); color: var(--bg-sepia); border: 1px solid var(--bg-ouro); border-radius: 6px; }
-body.bigodes-tema .chat-message .message-header, body.bigodes-tema .chat-message .message-sender { color: var(--bg-umbra); }
-body.bigodes-tema .chat-message .message-header { border-bottom: 1px solid rgba(193,154,61,.5); }
-body.bigodes-tema .chat-message .message-metadata { color: var(--bg-sepia-clara); }
-body.bigodes-tema .chat-message.whisper { border-left: 4px solid var(--bg-sepia-clara); }
-body.bigodes-tema .chat-message .bigodes.cartao-pesagem { border: none; padding: 4px 0 0; }
-body.bigodes-tema #hotbar .slot, body.bigodes-tema #hotbar .macro { border-color: var(--bg-ouro); }
-body.bigodes-tema #scene-controls .control, body.bigodes-tema #scene-controls button { --color-border-highlight: var(--bg-ouro); }
-body.bigodes-tema #players, body.bigodes-tema #navigation .scene, body.bigodes-tema #scene-navigation .scene { border-color: var(--bg-ouro); }
+html.bigodes-tema :is(body, .theme-dark, .theme-light, .application, .app.window-app, .chat-message, #tooltip, .locked-tooltip) {
+  --bdui-line: color-mix(in srgb, var(--bdui-border) 55%, transparent);
+  color-scheme: var(--bdui-scheme);
+  --color-cool-3: color-mix(in srgb, var(--bdui-border) 35%, var(--bdui-panel));
+  --color-cool-4: var(--bdui-panel);
+  --color-cool-5: var(--bdui-bg);
+  --color-cool-5-25: color-mix(in srgb, var(--bdui-bg) 25%, transparent);
+  --color-cool-5-50: color-mix(in srgb, var(--bdui-bg) 50%, transparent);
+  --color-cool-5-75: color-mix(in srgb, var(--bdui-bg) 75%, transparent);
+  --color-cool-5-90: color-mix(in srgb, var(--bdui-bg) 90%, transparent);
+  --color-light-1: var(--bdui-text);
+  --color-light-2: color-mix(in srgb, var(--bdui-text) 92%, var(--bdui-bg));
+  --color-light-3: color-mix(in srgb, var(--bdui-text) 82%, var(--bdui-bg));
+  --color-light-4: color-mix(in srgb, var(--bdui-muted) 70%, var(--bdui-text));
+  --color-light-5: var(--bdui-muted);
+  --color-light-6: color-mix(in srgb, var(--bdui-muted) 55%, var(--bdui-bg));
+  --color-dark-1: var(--color-light-1); --color-dark-2: var(--color-light-2); --color-dark-3: var(--color-light-3);
+  --color-dark-4: var(--color-light-4); --color-dark-5: var(--color-light-5); --color-dark-6: var(--color-light-6);
+  --color-warm-1: var(--bdui-accent); --color-warm-2: #A03A2A; --color-warm-3: var(--bdui-border);
+  --color-text-emphatic: var(--bdui-text);
+  --color-text-primary: var(--bdui-text);
+  --color-text-secondary: color-mix(in srgb, var(--bdui-text) 80%, var(--bdui-bg));
+  --color-text-subtle: var(--bdui-muted);
+  --color-text-selection: #F4EBD9;
+  --color-text-selection-bg: #1E6E68;
+  --color-text-hyperlink: var(--bdui-accent);
+  --color-shadow-dark: #120d08;
+  --color-shadow-primary: #C19A3D;
+  --color-shadow-highlight: #C19A3D;
+  --color-border-highlight: #C19A3D;
+  --color-border-highlight-alt: #1E6E68;
+  --color-scrollbar: var(--bdui-border);
+  --color-scrollbar-track: transparent;
+  --hr-border: 0;
+  --hr-gradient: linear-gradient(90deg, transparent 0%, var(--bdui-border) 50%, transparent 100%);
+  --fa-inverse: var(--bdui-bg);
+  --background-parchment: var(--bdui-bg);
+  --content-link-background: var(--bdui-box);
+  --content-link-border-color: var(--bdui-line);
+  --content-link-icon-color: var(--bdui-accent);
+  --content-link-text-color: var(--bdui-text);
+  --sidebar-background: color-mix(in srgb, var(--bdui-bg) 94%, transparent);
+  --sidebar-separator: 1px solid var(--bdui-line);
+  --sidebar-entry-hover-bg: color-mix(in srgb, var(--bdui-border) 18%, transparent);
+  --sidebar-folder-color: #3B2F1E;
+  --table-background-color: transparent;
+  --table-header-bg-color: #2E2417;
+  --table-header-border-color: #C19A3D;
+  --table-header-text-color: #C19A3D;
+  --table-row-color-even: color-mix(in srgb, var(--bdui-border) 10%, transparent);
+  --table-row-color-odd: transparent;
+  --table-row-color-highlight: color-mix(in srgb, var(--bdui-border) 28%, transparent);
+}
+
+/* Texto sobre cores de pasta, banners de compêndio e miniaturas de cena continua claro. */
+html.bigodes-tema :is(li.folder > .folder-header, .compendium-sidebar .compendium, .compendium-directory .header-banner, .scenes-sidebar .scene, #notifications) {
+  --color-light-1: #F4EBD9; --color-light-2: #EFE4CF; --color-light-3: #E3D3B4; --color-light-5: #C9B590;
+  --color-text-primary: #F4EBD9; --color-text-secondary: #E3D3B4; --color-text-subtle: #C9B590;
+}
+html.bigodes-tema li.folder > .folder-header button {
+  --button-background-color: transparent; --button-border-color: transparent;
+  --button-text-color: #EFE4CF; --button-hover-background-color: transparent; --button-hover-text-color: #F4EBD9;
+}
+html.bigodes-tema li.folder > .folder-header { border-color: rgba(193,154,61,.6); }
+
+/* Janelas */
+html.bigodes-tema :is(.application:has(> .window-header), .app.window-app) {
+  --background: var(--bdui-bg);
+  --color-header-background: #2E2417;
+  --color-border: var(--bdui-line);
+  --color-tabs-border: var(--bdui-line);
+  --color-fieldset-border: var(--bdui-line);
+  --color-form-label: var(--bdui-text);
+  --color-form-label-hover: #1E6E68;
+  --color-form-hint: var(--bdui-muted);
+  --color-form-hint-hover: var(--bdui-text);
+  --color-select-option-bg: var(--bdui-panel);
+  --color-data-border: var(--bdui-line);
+  --color-data-background: var(--bdui-box);
+  border: 1px solid #C19A3D;
+  box-shadow: 0 0 18px rgba(18,13,8,.6);
+}
+html.bigodes-tema .app.window-app .window-content { background: var(--background); color: var(--color-text-primary); }
+html.bigodes-tema :is(.application:has(> .window-header), .app.window-app) .window-header {
+  --color-light-1: #F4EBD9;
+  background: #2E2417; color: #F4EBD9; border-bottom: 2px solid #C19A3D;
+}
+html.bigodes-tema :is(.application:has(> .window-header), .app.window-app) .window-header .window-title {
+  font-family: var(--bg-titulo); text-transform: uppercase; letter-spacing: .08em; font-size: 13px; color: #C19A3D;
+}
+html.bigodes-tema .application .window-header :is(button.header-control, .header-control) {
+  --button-background-color: transparent; --button-border-color: transparent; --button-text-color: #C19A3D;
+  --button-hover-background-color: rgba(193,154,61,.2); --button-hover-border-color: transparent; --button-hover-text-color: #F4EBD9;
+}
+html.bigodes-tema :is(.application:has(> .window-header), .app.window-app) :is(h1, h2, h3, h4, legend) { font-family: var(--bg-titulo); }
+html.bigodes-tema :is(.application:has(> .window-header), .app.window-app) :is(h1, h2, h3, legend):not(.bigodes *) { text-transform: uppercase; letter-spacing: .06em; color: var(--bdui-text); }
+html.bigodes-tema :is(.application:has(> .window-header), .app.window-app) fieldset { border-color: var(--bdui-line); }
+html.bigodes-tema :is(.application:has(> .window-header), .app.window-app) hr { border-color: var(--bdui-line); }
+
+/* Campos de formulário */
+html.bigodes-tema :is(input, select, textarea, code-mirror, formula-input, color-picker, file-picker, document-tags, string-tags) {
+  --input-background-color: color-mix(in srgb, var(--bdui-box) 70%, transparent);
+  --input-border-color: color-mix(in srgb, var(--bdui-border) 70%, transparent);
+  --input-text-color: var(--bdui-text);
+  --input-placeholder-color: var(--bdui-muted);
+  --input-focus-outline-color: #1E6E68;
+}
+html.bigodes-tema :is(input, select, textarea):disabled, html.bigodes-tema input[readonly] {
+  --input-background-color: transparent; --input-border-color: var(--bdui-line); --input-text-color: var(--bdui-muted);
+}
+html.bigodes-tema :is(.standard-form label.icon, search) {
+  --input-background-color: color-mix(in srgb, var(--bdui-box) 70%, transparent);
+  --input-border-color: transparent; --input-text-color: var(--bdui-text); --input-focus-outline-color: #1E6E68;
+}
+html.bigodes-tema input[type="checkbox"] {
+  --checkbox-checked-color: #1E6E68; --checkbox-checkmark-color: #F4EBD9;
+  --checkbox-disabled-color: var(--bdui-muted);
+  --checkbox-background-color: color-mix(in srgb, var(--bdui-border) 35%, var(--bdui-box));
+}
+html.bigodes-tema input[type="range"] { --range-thumb-background-color: var(--bdui-bg); --range-thumb-border-color: #C19A3D; --range-track-color: var(--bdui-line); }
+
+/* Botões: Ouro no repouso, Turquesa ao passar */
+html.bigodes-tema :is(a.button, button, kbd) {
+  --button-background-color: color-mix(in srgb, var(--bdui-box) 75%, transparent);
+  --button-border-color: color-mix(in srgb, #C19A3D 70%, transparent);
+  --button-text-color: var(--bdui-text);
+  --button-focus-outline-color: #1E6E68;
+  --button-hover-background-color: #1E6E68;
+  --button-hover-border-color: #C19A3D;
+  --button-hover-text-color: #F4EBD9;
+}
+html.bigodes-tema :is(a.button, button).bright {
+  --button-background-color: #C19A3D; --button-border-color: #8A6A1F; --button-text-color: #2E2417;
+  --button-hover-background-color: #1E6E68; --button-hover-border-color: #C19A3D; --button-hover-text-color: #F4EBD9;
+}
+html.bigodes-tema :is(a.button, button)[disabled] {
+  --button-background-color: transparent; --button-border-color: var(--bdui-line); --button-text-color: var(--bdui-muted);
+  --button-hover-background-color: transparent; --button-hover-border-color: var(--bdui-line); --button-hover-text-color: var(--bdui-muted);
+}
+html.bigodes-tema nav.tabs :is(button, a) {
+  --button-background-color: transparent; --button-border-color: transparent; --button-focus-outline-color: transparent;
+  --button-hover-background-color: transparent; --button-hover-border-color: transparent; --button-hover-text-color: var(--bdui-accent);
+  box-shadow: none; text-shadow: none;
+}
+html.bigodes-tema nav.tabs :is(button, a).active { color: var(--bdui-accent); border-bottom-color: var(--bdui-accent); text-shadow: none; }
+html.bigodes-tema nav.tabs :is(button, a) { font-family: var(--bg-titulo); text-transform: uppercase; letter-spacing: .05em; }
+
+/* Editor de texto e código */
+html.bigodes-tema :is(.prosemirror, #prosemirror-dropdown, prose-mirror) {
+  --menu-background: var(--bdui-panel); --dropdown-background: var(--bdui-panel); --dropdown-border: var(--bdui-line);
+  --dialog-background: var(--bdui-bg); --dialog-border: var(--bdui-line);
+  --color-control-hover: color-mix(in srgb, #1E6E68 25%, transparent);
+}
+html.bigodes-tema code-mirror {
+  --gutter-background-color: var(--bdui-panel); --gutter-border-color: var(--bdui-line); --gutter-text-color: var(--bdui-muted);
+  --tooltip-background-color: var(--bdui-panel); --tooltip-text-color: var(--bdui-text);
+}
+
+/* Barra lateral */
+html.bigodes-tema #sidebar { --color-border-highlight: #C19A3D; }
+html.bigodes-tema :is(#sidebar-tabs, #sidebar .tabs) { border-color: #C19A3D; }
+html.bigodes-tema #sidebar-tabs :is([aria-pressed="true"], .active) { color: #C19A3D; }
+html.bigodes-tema #sidebar-tabs button { --button-hover-background-color: transparent; --button-hover-text-color: #C19A3D; --button-background-color: transparent; --button-border-color: transparent; }
+html.bigodes-tema #sidebar-content, html.bigodes-tema #sidebar .sidebar-tab { border-color: rgba(193,154,61,.5); }
+html.bigodes-tema :is(#sidebar h1, #sidebar h2, #sidebar h3, .directory-header h3, .folder-header h3) { font-family: var(--bg-titulo); text-transform: uppercase; letter-spacing: .06em; }
+html.bigodes-tema .directory-item.active, html.bigodes-tema .directory-item:hover { box-shadow: inset 3px 0 0 #C19A3D; }
+
+/* Chat */
+html.bigodes-tema .chat-message {
+  --chat-message-background: #F4EBD9;
+  --chat-message-border-color: #C19A3D;
+  --color-whisper-background: color-mix(in srgb, #F4EBD9 85%, #6B5A3E);
+  --color-whisper-border: #6B5A3E;
+  --color-blind-background: color-mix(in srgb, #F4EBD9 82%, #1E6E68);
+  --color-blind-border: #1E6E68;
+  --color-emote-background: color-mix(in srgb, #F4EBD9 85%, #C19A3D);
+  --color-emote-border: #C19A3D;
+  background: var(--chat-message-background); color: #3B2F1E; border: 1px solid #C19A3D; border-radius: 6px;
+}
+html.bigodes-tema .chat-message.whisper { background: var(--color-whisper-background); border-left: 4px solid #6B5A3E; }
+html.bigodes-tema .chat-message.blind { background: var(--color-blind-background); border-left: 4px solid #1E6E68; }
+html.bigodes-tema .chat-message :is(.message-header, .message-sender) { color: #2E2417; }
+html.bigodes-tema .chat-message .message-header { border-bottom: 1px solid rgba(193,154,61,.5); }
+html.bigodes-tema .chat-message .message-sender { font-family: var(--bg-titulo); text-transform: uppercase; letter-spacing: .04em; }
+html.bigodes-tema .chat-message .message-metadata { color: #6B5A3E; }
+html.bigodes-tema .chat-message .bigodes.cartao-pesagem { border: none; padding: 4px 0 0; }
+html.bigodes-tema .chat-message :is(.dice-roll .dice-total, .dice-formula) { background: #EADDC2; border-color: rgba(193,154,61,.6); color: #2E2417; }
+html.bigodes-tema #chat-message {
+  --text-color: #F4EBD9; --placeholder-color: #C9B590;
+  --background-color: color-mix(in srgb, #3B2F1E 90%, transparent);
+  --border-color: rgba(193,154,61,.6); --menu-background: #3B2F1E;
+}
+html.bigodes-tema .inline-roll .dice-tooltip { background: #EADDC2; border-color: #C19A3D; }
+
+/* Menus, dicas e avisos */
+html.bigodes-tema #context-menu {
+  --background-color: #2E2417; --border-color: #C19A3D; --text-color: #F4EBD9;
+  --hover-text-color: #F4EBD9; --group-separator: rgba(193,154,61,.4);
+  --hover-entry-border: #C19A3D; --hover-entry-background: #1E6E68;
+}
+html.bigodes-tema #autocomplete { --background-color: #2E2417; --border-color: #C19A3D; --active-background-color: #1E6E68; --active-color: #F4EBD9; }
+html.bigodes-tema :is(#tooltip, .locked-tooltip) {
+  --tooltip-background-color: #F4EBD9; --tooltip-text-color: #3B2F1E;
+  background: #F4EBD9; color: #3B2F1E; border: 1px solid #C19A3D; box-shadow: 0 2px 10px rgba(18,13,8,.5);
+}
+html.bigodes-tema #notifications .notification {
+  background: #2E2417; color: #F4EBD9; border: 1px solid #C19A3D; border-left-width: 5px;
+}
+html.bigodes-tema #notifications .notification.info { border-left-color: #1E6E68; }
+html.bigodes-tema #notifications .notification.warning { border-left-color: #C19A3D; }
+html.bigodes-tema #notifications .notification.error { border-left-color: #A03A2A; }
+html.bigodes-tema #notifications .notification.success { border-left-color: #B7C34A; }
+
+/* Controles da cena, HUD e barra de atalhos */
+html.bigodes-tema :is(.ui-control, .placeable-hud, #measurement .waypoint-label) {
+  --control-bg-color: color-mix(in srgb, #2E2417 82%, transparent);
+  --control-border-color: rgba(193,154,61,.55);
+  --control-icon-color: #F4EBD9;
+  --control-hover-bg-color: #3B2F1E;
+  --control-hover-border-color: #C19A3D;
+  --control-hover-icon-color: #C19A3D;
+  --control-active-bg-color: #1E6E68;
+  --control-active-border-color: #C19A3D;
+  --control-active-icon-color: #F4EBD9;
+  --control-button-border-color: #C19A3D;
+  --control-button-hover-bg-color: #1E6E68;
+  --control-button-hover-border-color: #C19A3D;
+  --toggle-bg-color: color-mix(in srgb, #2E2417 82%, transparent);
+  --toggle-border-color: #C19A3D;
+  --toggle-active-bg-color: #1E6E68;
+  --toggle-active-border-color: #C19A3D;
+}
+html.bigodes-tema #scene-controls :is(.control, button) { --color-border-highlight: #C19A3D; }
+html.bigodes-tema .combat-tracker {
+  --entry-hover-bg: rgba(193,154,61,.15);
+  --entry-active-bg: rgba(30,110,104,.35);
+}
+html.bigodes-tema .combat-tracker .combatant.active { box-shadow: inset 3px 0 0 #C19A3D; }
+html.bigodes-tema #hotbar {
+  --slot-color: color-mix(in srgb, #2E2417 82%, transparent);
+  --key-bg-color-full: color-mix(in srgb, #2E2417 82%, transparent);
+  --key-text-color: #F4EBD9; --page-control-color: #C19A3D;
+}
+html.bigodes-tema #hotbar :is(.slot, .macro) { border-color: rgba(193,154,61,.7); }
+html.bigodes-tema #players {
+  --background-color: color-mix(in srgb, #2E2417 82%, transparent);
+  --border-color: rgba(193,154,61,.6); --text-color: #C9B590;
+  --player-name-color: #F4EBD9; --player-name-idle-color: #C9B590; --player-name-self-color: #C19A3D;
+}
+html.bigodes-tema :is(#navigation .scene, #scene-navigation .scene) { border-color: #C19A3D; }
+html.bigodes-tema #scene-navigation .scene.view, html.bigodes-tema #scene-navigation .scene.active { box-shadow: 0 0 0 1px #C19A3D; }
+html.bigodes-tema #camera-views { --av-background-color: color-mix(in srgb, #2E2417 82%, transparent); --av-border-color: rgba(193,154,61,.6); }
+html.bigodes-tema .tour-center-step { background: #F4EBD9; color: #3B2F1E; border: 1px solid #C19A3D; }
+
+/* Janelas antigas (V1) de módulos: mesmas cores */
+html.bigodes-tema .app.window-app {
+  --color-text-dark-primary: #3B2F1E; --color-text-dark-secondary: #6B5A3E; --color-text-dark-header: #2E2417;
+  --color-text-dark-inactive: #6B5A3E; --color-border-light-primary: rgba(193,154,61,.55);
+  --color-border-light-tertiary: rgba(193,154,61,.8);
+}
+
 /* Pausa: a balança espera. */
-body.bigodes-tema #pause figcaption, body.bigodes-tema #pause .caption, body.bigodes-tema #pause h3 { font-size: 0; }
-body.bigodes-tema #pause figcaption::after, body.bigodes-tema #pause .caption::after, body.bigodes-tema #pause h3::after {
-  content: "A BALANÇA ESPERA"; font-family: var(--bg-titulo); font-size: 28px; letter-spacing: .2em; color: var(--bg-ouro);
+html.bigodes-tema #pause figcaption, html.bigodes-tema #pause .caption, html.bigodes-tema #pause h3 { font-size: 0; }
+html.bigodes-tema #pause figcaption::after, html.bigodes-tema #pause .caption::after, html.bigodes-tema #pause h3::after {
+  content: "A BALANÇA ESPERA"; font-family: var(--bg-titulo); font-size: 28px; letter-spacing: .2em; color: #C19A3D;
 }
-body.bigodes-tema #pause img { filter: sepia(1) saturate(3) hue-rotate(-10deg) brightness(.9); }
-body.bigodes-tema #pause img.bigodes-pausa { filter: none; animation: none; width: 160px; height: auto; }
+html.bigodes-tema #pause img { filter: sepia(1) saturate(3) hue-rotate(-10deg) brightness(.9); }
+html.bigodes-tema #pause img.bigodes-pausa { filter: none; animation: none; width: 160px; height: auto; }

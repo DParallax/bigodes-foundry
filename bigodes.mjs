@@ -6,7 +6,7 @@ import { REGRAS } from "./module/regras.mjs";
 import * as Pesagem from "./module/pesagem.mjs";
 import { GatoData, CriaturaData, HumanoData, QualidadeData, DefeitoData, BencaoData, MaldicaoData, ObjetoData, RitualData } from "./module/modelos.mjs";
 import { FichaGato, FichaCriatura, FichaHumano, FichaItem } from "./module/fichas.mjs";
-import { SISTEMA, registrarConfiguracoes, planoAtual } from "./module/configuracoes.mjs";
+import { SISTEMA, registrarConfiguracoes, planoAtual, aplicarTema } from "./module/configuracoes.mjs";
 import { pesarAtributo, pesarLivre, rolarCriatura, ativarCartao } from "./module/rolagem.mjs";
 import { registrarBalanca, estadoDaBalanca } from "./module/balanca.mjs";
 import { ativarFatal } from "./module/combate.mjs";
@@ -44,6 +44,7 @@ Hooks.once("init", () => {
   carregar(["systems/bigodes/templates/item-linha.hbs"]);
 
   registrarConfiguracoes();
+  aplicarTema(game.settings.get(SISTEMA, "tema"));
 
   // API para macros e para o console.
   game.bigodes = {
@@ -65,7 +66,7 @@ Hooks.once("ready", () => {
   registrarBalanca();
   registrarSocket();
   montarVaso();
-  document.body.classList.toggle("bigodes-tema", game.settings.get(SISTEMA, "tema"));
+  aplicarTema(game.settings.get(SISTEMA, "tema"));
 });
 
 Hooks.on("renderChatMessageHTML", (message, html) => {

@@ -24,7 +24,7 @@ export function registrarConfiguracoes() {
   reg("mostrarPote", { name: "BIGODES.Config.MostrarPote", hint: "BIGODES.Config.MostrarPoteDica", type: Boolean, default: false });
   game.settings.register(SISTEMA, "vaso", { scope: "client", config: true, name: "BIGODES.Config.Vaso", hint: "BIGODES.Config.VasoDica", type: Boolean, default: true, onChange: avisar });
   reg("imagemPausa", { name: "BIGODES.Config.ImagemPausa", hint: "BIGODES.Config.ImagemPausaDica", type: String, default: "", filePicker: "image" });
-  game.settings.register(SISTEMA, "tema", { scope: "client", config: true, name: "BIGODES.Config.Tema", hint: "BIGODES.Config.TemaDica", type: Boolean, default: true, onChange: v => document.body.classList.toggle("bigodes-tema", v) });
+  game.settings.register(SISTEMA, "tema", { scope: "client", config: true, name: "BIGODES.Config.Tema", hint: "BIGODES.Config.TemaDica", type: Boolean, default: true, onChange: v => aplicarTema(v) });
 }
 
 /** Plano em vigor: a cena pode fixar o seu (flags.bigodes.plano); se não, vale o do mundo. */
@@ -37,4 +37,10 @@ export function numeroDeJogadores() {
   const n = game.settings.get(SISTEMA, "jogadores");
   if (n > 0) return n;
   return Math.max(1, game.users.filter(u => !u.isGM).length);
+}
+
+/** Liga ou desliga o tema do Bigodes (na raiz da página e no body). */
+export function aplicarTema(ligado) {
+  document.documentElement.classList.toggle("bigodes-tema", !!ligado);
+  document.body.classList.toggle("bigodes-tema", !!ligado);
 }

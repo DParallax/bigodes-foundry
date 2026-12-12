@@ -11,5 +11,5 @@ d['download']=f"https://raw.githubusercontent.com/DParallax/bigodes-foundry/main
 json.dump(d,open(p,'w'),ensure_ascii=False,indent=2); open(p,'a').write("\n")
 PY
 rm -rf dist && mkdir dist
-zip -qr "dist/bigodes-$v.zip" system.json bigodes.mjs module templates styles lang README.md packs -x "packs/_fonte/*" "packs/*/LOCK" "packs/*/LOG*"
+zip -qr "dist/bigodes-$v.zip" system.json bigodes.mjs module templates styles lang README.md packs assets -x "packs/_fonte/*" "packs/*/LOCK" "packs/*/LOG*"
 echo "dist/bigodes-$v.zip"
