@@ -1,0 +1,18 @@
+{
+  "_id": "1d55d1bde202a937",
+  "_key": "!items!1d55d1bde202a937",
+  "name": "Amuleto Vivo",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Humanos te veem como talismã: querem te tocar, te ter, te comprar. 1×/sessão, quando você recebe um golpe no lugar de um aliado, o ferimento desce um degrau em você (Ferida vira Arranhão; Arranhão some). Efeitos que já permitem isso passam a valer uma vez a mais."
+  },
+  "folder": "b9ded06ef42e9882",
+  "sort": 1200,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

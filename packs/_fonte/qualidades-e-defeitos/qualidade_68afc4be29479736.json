@@ -1,0 +1,18 @@
+{
+  "_id": "68afc4be29479736",
+  "_key": "!items!68afc4be29479736",
+  "name": "Ouvido de Fronteira",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Você sente onde Kemet e o Duat estão finos: frestas antigas, costuras velhas, lugares onde alguém morreu mal. 1×/cena, pergunte ao Grande Escriba “onde o véu está fino aqui?” — ele aponta. Bigodes de Prata sente o que vaza; você sente por onde poderia vazar."
+  },
+  "folder": "d0e366cf7586f050",
+  "sort": 1800,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "_id": "b900d1973d82e3c3",
+  "_key": "!items!b900d1973d82e3c3",
+  "name": "Rival no Telhado",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 1,
+    "efeito": "Um gato do bairro quer o que é seu: o território, o Humano, a fama. 1×/aventura, ele aparece na pior hora.",
+    "grande": false
+  },
+  "folder": "7a4d7b386e1d3a6b",
+  "sort": 6100,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

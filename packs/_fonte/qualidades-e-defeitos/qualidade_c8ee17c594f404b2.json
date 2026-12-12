@@ -1,0 +1,18 @@
+{
+  "_id": "c8ee17c594f404b2",
+  "_key": "!items!c8ee17c594f404b2",
+  "name": "Memória de Outra Vida",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 3,
+    "efeito": "Fragmentos de uma vida anterior sobreviveram. 1×/sessão, pergunte ao Grande Escriba “eu já vivi isto — o que eu sei?”. Ele responde com verdade."
+  },
+  "folder": "d0e366cf7586f050",
+  "sort": 2300,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

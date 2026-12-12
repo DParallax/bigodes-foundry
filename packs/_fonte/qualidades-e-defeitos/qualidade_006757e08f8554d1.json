@@ -1,0 +1,18 @@
+{
+  "_id": "006757e08f8554d1",
+  "_key": "!items!006757e08f8554d1",
+  "name": "Pelagem de Estrelas",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 1,
+    "efeito": "No Duat, sua forma brilha mais que a dos outros: aliados perto de você ignoram penalidades por escuridão, e criaturas feitas de sombra rolam 1 dado a menos contra você."
+  },
+  "folder": "d0e366cf7586f050",
+  "sort": 1600,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

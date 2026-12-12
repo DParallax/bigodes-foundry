@@ -1,0 +1,19 @@
+{
+  "_id": "c0bcb60cc233dc4b",
+  "_key": "!items!c0bcb60cc233dc4b",
+  "name": "Pata Manca",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 1,
+    "efeito": "−1 dado em perseguições e travessias longas (mínimo de 2 dados).",
+    "grande": false
+  },
+  "folder": "445d39f94ce543c9",
+  "sort": 3500,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

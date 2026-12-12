@@ -1,0 +1,19 @@
+{
+  "_id": "4c9b98e7f2470143",
+  "_key": "!items!4c9b98e7f2470143",
+  "name": "Filhote do Culto",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 1,
+    "efeito": "Você jurou há pouco, e os mais velhos mandam em você. 1×/aventura, um superior do seu culto te dá uma ordem que atrapalha — e desobedecer vai chegar ao Conselho.",
+    "grande": false
+  },
+  "folder": "7a4d7b386e1d3a6b",
+  "sort": 6200,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

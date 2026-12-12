@@ -1,0 +1,19 @@
+{
+  "_id": "5ef6b70586d245c9",
+  "_key": "!items!5ef6b70586d245c9",
+  "name": "Exilado do Culto",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Você quebrou seu Tabu no passado e nunca fez a Reparação: seu Dom está silenciado até cumpri-la em jogo.",
+    "grande": false
+  },
+  "folder": "7a4d7b386e1d3a6b",
+  "sort": 6300,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

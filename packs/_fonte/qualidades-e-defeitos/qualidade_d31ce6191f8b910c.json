@@ -1,0 +1,18 @@
+{
+  "_id": "d31ce6191f8b910c",
+  "_key": "!items!d31ce6191f8b910c",
+  "name": "Cria de Duas Casas",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Você conhece os ritos de um segundo culto (escolha): usa seus cumprimentos, acessos e etiqueta. Não concede o Dom."
+  },
+  "folder": "bfbebb3549cb3823",
+  "sort": 3000,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

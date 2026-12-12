@@ -1,0 +1,19 @@
+{
+  "_id": "823e38682769a23d",
+  "_key": "!items!823e38682769a23d",
+  "name": "Língua Solta",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 1,
+    "efeito": "Provocado, você responde. Ficar calado quando importa exige Rekh Normal.",
+    "grande": false
+  },
+  "folder": "7a4d7b386e1d3a6b",
+  "sort": 5800,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

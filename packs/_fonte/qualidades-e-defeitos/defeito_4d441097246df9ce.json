@@ -1,0 +1,19 @@
+{
+  "_id": "4d441097246df9ce",
+  "_key": "!items!4d441097246df9ce",
+  "name": "Sonhos Emprestados",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 1,
+    "efeito": "Ao atravessar, role 1d6: com um 1, você chega ao ponto errado do Duat — e o Grande Escriba escolhe onde.",
+    "grande": false
+  },
+  "folder": "32dbb8264dc234f0",
+  "sort": 4700,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

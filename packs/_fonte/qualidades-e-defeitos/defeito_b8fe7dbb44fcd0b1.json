@@ -1,0 +1,19 @@
+{
+  "_id": "b8fe7dbb44fcd0b1",
+  "_key": "!items!b8fe7dbb44fcd0b1",
+  "name": "Ib Pendido",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Sua vida antes do jogo deixou marcas: comece com o Ib 2 passos para Isefet.",
+    "grande": false
+  },
+  "folder": "32dbb8264dc234f0",
+  "sort": 5200,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

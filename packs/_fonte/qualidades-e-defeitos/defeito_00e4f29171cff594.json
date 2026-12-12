@@ -1,0 +1,19 @@
+{
+  "_id": "00e4f29171cff594",
+  "_key": "!items!00e4f29171cff594",
+  "name": "Marcado por Qeb",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Os Sem-Balança o cortejam. 1×/sessão, um sussurro da serpente chega até você: role 2d6 — com duplicata, você hesita e perde a próxima ação, ouvindo.",
+    "grande": false
+  },
+  "folder": "7a4d7b386e1d3a6b",
+  "sort": 6500,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

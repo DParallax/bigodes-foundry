@@ -1,0 +1,18 @@
+{
+  "_id": "2520e8a6cc257870",
+  "_key": "!items!2520e8a6cc257870",
+  "name": "Voto Testemunhado",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "1×/sessão, ao cumprir seu Voto com custo pessoal real, mova o Ib 1 passo em direção a Maat."
+  },
+  "folder": "bfbebb3549cb3823",
+  "sort": 3100,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

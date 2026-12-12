@@ -1,0 +1,18 @@
+{
+  "_id": "837748d2225c0a2d",
+  "_key": "!items!837748d2225c0a2d",
+  "name": "Nome Guardado",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Seu Ren foi selado em rito: espíritos e criaturas não podem usá-lo contra você, a menos que você mesmo o revele."
+  },
+  "folder": "bfbebb3549cb3823",
+  "sort": 2900,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

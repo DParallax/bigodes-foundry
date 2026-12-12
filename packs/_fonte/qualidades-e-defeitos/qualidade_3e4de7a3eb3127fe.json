@@ -1,0 +1,18 @@
+{
+  "_id": "3e4de7a3eb3127fe",
+  "_key": "!items!3e4de7a3eb3127fe",
+  "name": "Caçador Nato",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "1×/cena, em perseguição ou caça, re-role um dado sem par."
+  },
+  "folder": "b9ded06ef42e9882",
+  "sort": 900,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

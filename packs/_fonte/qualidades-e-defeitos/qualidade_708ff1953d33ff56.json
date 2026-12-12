@@ -1,0 +1,18 @@
+{
+  "_id": "708ff1953d33ff56",
+  "_key": "!items!708ff1953d33ff56",
+  "name": "Lembrança Firme",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 1,
+    "efeito": "Nada no Duat leva uma lembrança sua sem que você escolha: nem o Barqueiro, nem a areia da Quarta Hora, nem os ecos da Décima. Quando algo cobraria uma lembrança, você escolhe qual."
+  },
+  "folder": "d0e366cf7586f050",
+  "sort": 1500,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

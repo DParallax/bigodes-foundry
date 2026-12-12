@@ -1,0 +1,18 @@
+{
+  "_id": "5d788bc01490ff8a",
+  "_key": "!items!5d788bc01490ff8a",
+  "name": "Favorito dos Menores",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Os deuses menores gostam do seu teatro: você carrega até 4 Bênçãos, em vez de 3."
+  },
+  "folder": "d0e366cf7586f050",
+  "sort": 2100,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

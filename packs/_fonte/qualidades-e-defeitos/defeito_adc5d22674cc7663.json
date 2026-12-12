@@ -1,0 +1,19 @@
+{
+  "_id": "adc5d22674cc7663",
+  "_key": "!items!adc5d22674cc7663",
+  "name": "Assombrado",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Um espírito específico o segue (defina-o com o Grande Escriba). 1×/sessão, ele entra em cena — e nunca ajuda de graça.",
+    "grande": false
+  },
+  "folder": "32dbb8264dc234f0",
+  "sort": 5100,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

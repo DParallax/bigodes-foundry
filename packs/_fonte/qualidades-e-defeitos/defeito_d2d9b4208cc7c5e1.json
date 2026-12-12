@@ -1,0 +1,19 @@
+{
+  "_id": "d2d9b4208cc7c5e1",
+  "_key": "!items!d2d9b4208cc7c5e1",
+  "name": "Sem-Balança",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 3,
+    "efeito": "Você fez — ou acredita ter feito — o pacto da serpente: “sirva o caos e jamais será pesado”. Seu Ib não pode se mover em direção a Maat até que você renegue o pacto numa Reparação diante de um Deus Maior (uma cena, não um teste). Servos de Isefet o reconhecem como um dos seus: isso abre portas terríveis e fecha as outras. *A pergunta que este Defeito faz: E se a promessa for mentira — quanto você já pagou por ela?*",
+    "grande": true
+  },
+  "folder": "45f1c9e5ba08569b",
+  "sort": 6800,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "_id": "5f39e6758e11c54b",
+  "_key": "!items!5f39e6758e11c54b",
+  "name": "Domesticado Demais",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Longe do seu Humano, o mundo é grande e você é pequeno: −1 dado em Nakht quando ele não está por perto.",
+    "grande": false
+  },
+  "folder": "445d39f94ce543c9",
+  "sort": 4400,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

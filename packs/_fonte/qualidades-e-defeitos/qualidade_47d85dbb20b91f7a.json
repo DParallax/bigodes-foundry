@@ -1,0 +1,18 @@
+{
+  "_id": "47d85dbb20b91f7a",
+  "_key": "!items!47d85dbb20b91f7a",
+  "name": "Sete Fôlegos",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "1×/sessão, ignore completamente o dano de uma queda, esmagamento ou impacto. Gato cai em pé — você cai em lenda."
+  },
+  "folder": "b9ded06ef42e9882",
+  "sort": 800,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

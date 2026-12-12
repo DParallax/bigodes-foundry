@@ -1,0 +1,18 @@
+{
+  "_id": "b45e0692babebc5e",
+  "_key": "!items!b45e0692babebc5e",
+  "name": "Ronrono que Cura",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "1×/sessão, uma cena inteira ronronando junto a um aliado ferido faz a Ferida dele descer para Arranhão. Num humano, acalma pânico ou dor por uma noite."
+  },
+  "folder": "b9ded06ef42e9882",
+  "sort": 1100,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

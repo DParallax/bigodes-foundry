@@ -1,0 +1,19 @@
+{
+  "_id": "31388404b4863604",
+  "_key": "!items!31388404b4863604",
+  "name": "Cheiro de Balança",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 1,
+    "efeito": "Mortos, espíritos e coisas do Duat o notam imediatamente, onde quer que esteja. Você nunca observa: é sempre observado.",
+    "grande": false
+  },
+  "folder": "32dbb8264dc234f0",
+  "sort": 4600,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

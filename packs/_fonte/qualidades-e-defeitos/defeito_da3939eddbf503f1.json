@@ -1,0 +1,19 @@
+{
+  "_id": "da3939eddbf503f1",
+  "_key": "!items!da3939eddbf503f1",
+  "name": "Pelagem Clara",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 1,
+    "efeito": "Você é claro demais para a noite de Kemet: −1 dado para se esconder no escuro, e é o primeiro que qualquer guarda vê.",
+    "grande": false
+  },
+  "folder": "445d39f94ce543c9",
+  "sort": 4000,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

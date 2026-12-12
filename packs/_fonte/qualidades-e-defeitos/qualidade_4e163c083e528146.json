@@ -1,0 +1,18 @@
+{
+  "_id": "4e163c083e528146",
+  "_key": "!items!4e163c083e528146",
+  "name": "Língua de Escriba",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 1,
+    "efeito": "Você lê a escrita dos humanos: hieróglifos, hierático, listas de mercado, cartas de amor."
+  },
+  "folder": "bfbebb3549cb3823",
+  "sort": 2500,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

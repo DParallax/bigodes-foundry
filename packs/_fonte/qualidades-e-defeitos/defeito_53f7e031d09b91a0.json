@@ -1,0 +1,19 @@
+{
+  "_id": "53f7e031d09b91a0",
+  "_key": "!items!53f7e031d09b91a0",
+  "name": "Sombra Inquieta",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 1,
+    "efeito": "Sua sombra às vezes age sozinha. 1×/sessão, o Grande Escriba faz ela mostrar algo que você queria esconder: para onde você olhou, o que escondeu, de quem tem medo.",
+    "grande": false
+  },
+  "folder": "32dbb8264dc234f0",
+  "sort": 4800,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

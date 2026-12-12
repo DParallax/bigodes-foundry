@@ -1,0 +1,19 @@
+{
+  "_id": "2a4a0d618d45a781",
+  "_key": "!items!2a4a0d618d45a781",
+  "name": "Apelido que Pegou",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 1,
+    "efeito": "O bairro inteiro te conhece por um apelido ridículo que um humano te deu. Gatos que o conhecem não te levam a sério: −1 dado para impressionar ou intimidar. Se um dia o bairro inteiro te chamar pelo nome que você escolheu, troque este Defeito por outro.",
+    "grande": false
+  },
+  "folder": "7a4d7b386e1d3a6b",
+  "sort": 6000,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

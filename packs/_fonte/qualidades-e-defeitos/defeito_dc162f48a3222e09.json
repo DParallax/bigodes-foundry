@@ -1,0 +1,19 @@
+{
+  "_id": "dc162f48a3222e09",
+  "_key": "!items!dc162f48a3222e09",
+  "name": "Ren Exposto",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 3,
+    "efeito": "Algo no Duat conhece seu nome verdadeiro. Criaturas que o pronunciam ganham +1 dado contra você — e a notícia se espalha.",
+    "grande": false
+  },
+  "folder": "32dbb8264dc234f0",
+  "sort": 5500,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

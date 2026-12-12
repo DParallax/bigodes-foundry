@@ -1,0 +1,18 @@
+{
+  "_id": "7e944fc2a489fb6a",
+  "_key": "!items!7e944fc2a489fb6a",
+  "name": "Kheri-heb",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Você conhece 2 rituais além do limite e faz rituais em meia cena sem penalidade."
+  },
+  "folder": "bfbebb3549cb3823",
+  "sort": 6900,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

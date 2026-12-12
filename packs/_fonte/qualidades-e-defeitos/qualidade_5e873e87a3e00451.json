@@ -1,0 +1,18 @@
+{
+  "_id": "5e873e87a3e00451",
+  "_key": "!items!5e873e87a3e00451",
+  "name": "Bigodes de Prata",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Sente frestas, maldições ativas e a presença de Isefet por perto, sem teste. Não diz o quê — diz onde."
+  },
+  "folder": "d0e366cf7586f050",
+  "sort": 1700,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

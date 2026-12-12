@@ -1,0 +1,18 @@
+{
+  "_id": "3fd3caaf18870f8f",
+  "_key": "!items!3fd3caaf18870f8f",
+  "name": "Cicatriz Honrada",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 1,
+    "efeito": "+1 dado para intimidar ou impressionar quem conhece a história por trás da marca."
+  },
+  "folder": "b9ded06ef42e9882",
+  "sort": 400,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

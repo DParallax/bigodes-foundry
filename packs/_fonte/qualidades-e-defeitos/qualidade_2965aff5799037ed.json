@@ -1,0 +1,18 @@
+{
+  "_id": "2965aff5799037ed",
+  "_key": "!items!2965aff5799037ed",
+  "name": "Gato de Oficina",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 1,
+    "efeito": "Você sabe para que serve cada coisa que os humanos fabricam. Derrubar, empurrar, prender ou usar de propósito um objeto pequeno nunca exige teste."
+  },
+  "folder": "b9ded06ef42e9882",
+  "sort": 600,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

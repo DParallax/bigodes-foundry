@@ -1,0 +1,19 @@
+{
+  "_id": "8a7506b3377c983b",
+  "_key": "!items!8a7506b3377c983b",
+  "name": "Volta Lenta",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 1,
+    "efeito": "Voltar do Duat custa caro ao seu corpo: ao acordar de uma travessia, você perde a primeira ação, tonto e pesado.",
+    "grande": false
+  },
+  "folder": "32dbb8264dc234f0",
+  "sort": 4900,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

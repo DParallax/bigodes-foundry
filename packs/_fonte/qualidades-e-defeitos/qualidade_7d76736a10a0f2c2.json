@@ -1,0 +1,18 @@
+{
+  "_id": "7d76736a10a0f2c2",
+  "_key": "!items!7d76736a10a0f2c2",
+  "name": "Sonhador Profundo",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Atravessa ao Duat mesmo em cochilos rasos e breves; só você decide quando é raso demais."
+  },
+  "folder": "d0e366cf7586f050",
+  "sort": 1900,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

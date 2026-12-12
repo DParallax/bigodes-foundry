@@ -1,0 +1,18 @@
+{
+  "_id": "6c36fcd6afb773f0",
+  "_key": "!items!6c36fcd6afb773f0",
+  "name": "Porte de Templo",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Humanos instintivamente o respeitam e lhe abrem passagem: +1 dado ao influenciá-los pela pura presença."
+  },
+  "folder": "b9ded06ef42e9882",
+  "sort": 1000,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

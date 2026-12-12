@@ -1,0 +1,19 @@
+{
+  "_id": "3e83d766adf84c92",
+  "_key": "!items!3e83d766adf84c92",
+  "name": "Sete-Inteiras",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 3,
+    "efeito": "Você nunca queimou um Ka — e pretende morrer assim. Não pode queimar Ka voluntariamente, exceto para salvar a própria vida. Toda vez que um aliado sofrer porque você guardou suas vidas, mova o Ib 1 passo para Isefet. Seu nome consta, ou constou, nos registros do Jardim dos Cheios. *A pergunta que este Defeito faz: Sete vidas inteiras pesam menos que uma bem gasta?*",
+    "grande": true
+  },
+  "folder": "45f1c9e5ba08569b",
+  "sort": 6700,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

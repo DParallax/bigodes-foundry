@@ -1,0 +1,19 @@
+{
+  "_id": "e77fe06a144c3574",
+  "_key": "!items!e77fe06a144c3574",
+  "name": "Humano em Perigo",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Seu Humano atrai problemas como lamparina atrai mariposa. 1×/aventura, o Grande Escriba põe seu Humano em risco numa cena em que você não está — e seu Voto já sabe disso.",
+    "grande": false
+  },
+  "folder": "7a4d7b386e1d3a6b",
+  "sort": 6600,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

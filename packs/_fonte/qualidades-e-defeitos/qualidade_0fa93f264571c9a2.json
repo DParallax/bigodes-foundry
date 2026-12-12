@@ -1,0 +1,18 @@
+{
+  "_id": "0fa93f264571c9a2",
+  "_key": "!items!0fa93f264571c9a2",
+  "name": "Gato de Porto",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 1,
+    "efeito": "Você vive onde os barcos chegam: conhece gatos de navio, sotaques de outras terras e notícias que ainda não subiram o rio. 1×/sessão, o Grande Escriba conta uma coisa verdadeira que está acontecendo longe daqui."
+  },
+  "folder": "bfbebb3549cb3823",
+  "sort": 2700,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

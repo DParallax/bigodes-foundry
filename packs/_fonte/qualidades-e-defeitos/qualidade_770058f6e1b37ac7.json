@@ -1,0 +1,18 @@
+{
+  "_id": "770058f6e1b37ac7",
+  "_key": "!items!770058f6e1b37ac7",
+  "name": "Âncora de Kemet",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Seu corpo adormecido se defende por instinto: o Grande Escriba não ganha token de Isefet por deixá-lo sem vigia."
+  },
+  "folder": "d0e366cf7586f050",
+  "sort": 2000,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

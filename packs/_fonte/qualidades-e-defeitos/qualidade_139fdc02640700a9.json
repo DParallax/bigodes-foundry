@@ -1,0 +1,18 @@
+{
+  "_id": "139fdc02640700a9",
+  "_key": "!items!139fdc02640700a9",
+  "name": "Olho Aberto",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Você dorme com um olho aberto e vigia como quem respira. Enquanto guarda corpos adormecidos, nunca é pego de surpresa, e tem +1 dado para resolver problemas em Kemet."
+  },
+  "folder": "bfbebb3549cb3823",
+  "sort": 3200,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

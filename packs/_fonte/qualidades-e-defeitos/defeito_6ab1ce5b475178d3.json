@@ -1,0 +1,19 @@
+{
+  "_id": "6ab1ce5b475178d3",
+  "_key": "!items!6ab1ce5b475178d3",
+  "name": "Sexta Vida",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 3,
+    "efeito": "Você já queimou cinco. Comece o jogo com apenas 2 Ka. Cada escolha, agora, é quase a última.",
+    "grande": false
+  },
+  "folder": "32dbb8264dc234f0",
+  "sort": 5600,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "_id": "af207dd44f6832ec",
+  "_key": "!items!af207dd44f6832ec",
+  "name": "Sede do Duat",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Seu corpo chama mais alto que o dos outros. No Duat, você aguenta uma cena a menos antes de o relógio dos planos começar a cobrar.",
+    "grande": false
+  },
+  "folder": "32dbb8264dc234f0",
+  "sort": 5300,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "_id": "f415a2053dede33b",
+  "_key": "!items!f415a2053dede33b",
+  "name": "Herege",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Você duvida dos deuses em voz alta. Deuses menores exigem o dobro do teatro: toda Oferenda de Bênção é dobrada para você.",
+    "grande": false
+  },
+  "folder": "7a4d7b386e1d3a6b",
+  "sort": 6400,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

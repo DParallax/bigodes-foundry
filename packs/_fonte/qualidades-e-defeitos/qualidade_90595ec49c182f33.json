@@ -1,0 +1,18 @@
+{
+  "_id": "90595ec49c182f33",
+  "_key": "!items!90595ec49c182f33",
+  "name": "Voz no Conselho",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "O Conselho do Telhado te escuta: +1 dado em Encaradas e em qualquer disputa diante dele. 1×/aventura, você pode convocá-lo."
+  },
+  "folder": "bfbebb3549cb3823",
+  "sort": 3300,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

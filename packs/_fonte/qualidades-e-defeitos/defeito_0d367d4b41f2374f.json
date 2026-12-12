@@ -1,0 +1,19 @@
+{
+  "_id": "0d367d4b41f2374f",
+  "_key": "!items!0d367d4b41f2374f",
+  "name": "Corpo Velho",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Muitas estações nas costas. 1×/sessão, o Grande Escriba pode declarar que o corpo simplesmente falha: você perde a ação.",
+    "grande": false
+  },
+  "folder": "445d39f94ce543c9",
+  "sort": 4500,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

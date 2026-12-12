@@ -1,0 +1,19 @@
+{
+  "_id": "c89eba4419bc5edb",
+  "_key": "!items!c89eba4419bc5edb",
+  "name": "Sono Raso",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Só atravessa com cochilo longo, em local seguro e silencioso. No caos, você é só um gato de olhos fechados.",
+    "grande": false
+  },
+  "folder": "32dbb8264dc234f0",
+  "sort": 5000,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "_id": "0c41166d96d43555",
+  "_key": "!items!0c41166d96d43555",
+  "name": "Bote Perfeito",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 3,
+    "efeito": "1×/sessão, num ataque, ajuste um dado em ±1 (um 3 vira 2 ou 4). Não vale para formar par com um dado já pareado."
+  },
+  "folder": "b9ded06ef42e9882",
+  "sort": 1300,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

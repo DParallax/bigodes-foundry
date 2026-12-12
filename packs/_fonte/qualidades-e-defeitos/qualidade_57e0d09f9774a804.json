@@ -1,0 +1,18 @@
+{
+  "_id": "57e0d09f9774a804",
+  "_key": "!items!57e0d09f9774a804",
+  "name": "Passo de Barqueiro",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Você conhece o rio da noite. 1×/sessão, vá de um portão do Duat ao seguinte sem gastar cena — e sem que o relógio dos planos ande."
+  },
+  "folder": "d0e366cf7586f050",
+  "sort": 2200,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

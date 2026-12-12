@@ -1,0 +1,19 @@
+{
+  "_id": "f8f35ec11daf974e",
+  "_key": "!items!f8f35ec11daf974e",
+  "name": "Ren Frágil",
+  "type": "defeito",
+  "img": "icons/svg/downgrade.svg",
+  "system": {
+    "pontos": 2,
+    "efeito": "Seu nome verdadeiro se solta fácil. Tudo o que ataca nomes — raspar, roubar, apagar, trocar — te pega com 1 sucesso a menos do que precisaria. E, se você esquecer seu Ren, só um gato que o ouviu da sua boca pode devolvê-lo.",
+    "grande": false
+  },
+  "folder": "32dbb8264dc234f0",
+  "sort": 5400,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

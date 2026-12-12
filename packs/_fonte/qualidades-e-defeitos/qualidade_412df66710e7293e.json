@@ -1,0 +1,18 @@
+{
+  "_id": "412df66710e7293e",
+  "_key": "!items!412df66710e7293e",
+  "name": "Coração Leve",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 3,
+    "efeito": "No seu Julgamento, converta até 2 sobras altas (4-6) em sobras baixas (1-3). Você viveu de um jeito que a balança nota."
+  },
+  "folder": "d0e366cf7586f050",
+  "sort": 2400,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

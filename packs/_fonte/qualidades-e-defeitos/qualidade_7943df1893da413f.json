@@ -1,0 +1,18 @@
+{
+  "_id": "7943df1893da413f",
+  "_key": "!items!7943df1893da413f",
+  "name": "Ouvido da Rede",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 1,
+    "efeito": "Os recados da Rede de Telhados chegam a você antes de chegar aos outros. 1×/sessão, o Grande Escriba conta um boato verdadeiro do bairro — ou avisa que alguém está falando de você."
+  },
+  "folder": "bfbebb3549cb3823",
+  "sort": 2800,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

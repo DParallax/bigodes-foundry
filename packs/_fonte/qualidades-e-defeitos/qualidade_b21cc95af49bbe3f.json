@@ -1,0 +1,18 @@
+{
+  "_id": "b21cc95af49bbe3f",
+  "_key": "!items!b21cc95af49bbe3f",
+  "name": "Humano Desperto",
+  "type": "qualidade",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "pontos": 3,
+    "efeito": "Seu Humano quase entende — como Nebet entendia. 1×/sessão, ele segue uma instrução simples sua (abrir uma porta, sair de um lugar, olhar para algo) e acha que a ideia foi dele."
+  },
+  "folder": "bfbebb3549cb3823",
+  "sort": 3400,
+  "effects": [],
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}
