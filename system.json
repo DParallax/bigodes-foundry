@@ -2,7 +2,7 @@
   "id": "bigodes",
   "title": "Bigodes",
   "description": "Gatos guardiões no Egito Antigo. Sistema gratuito para o RPG de mesa Bigodes, de André «DParallax» Menari: a Pesagem (pares que somam 7), Ka, Ib e a balança de Isefet e Maat. Regras v0.8.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -22,6 +22,11 @@
     {
       "lang": "pt-BR",
       "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    },
+    {
+      "lang": "en",
+      "name": "English (textos em português por enquanto)",
       "path": "lang/pt-BR.json"
     }
   ],

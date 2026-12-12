@@ -23,6 +23,7 @@ Regras: `claude/00_BASE_BIGODES.md` e `sistema/regras_v08.md`, no projeto Bigode
 - **Uma regra, um lugar:** `module/regras.mjs`. O motor (`module/pesagem.mjs`) não depende do Foundry e serve também ao rolador gratuito.
 - **Quem conta a balança:** o cliente do Grande Escriba ativo (`module/balanca.mjs`), por diferença, a cada rolagem criada ou alterada. Estado em configurações do mundo: `pote`, `tokensIsefet`, `contrapesos`, `plano`, `jogadores`.
 - **Plano:** configuração do mundo; uma cena pode fixar o seu com `flags.bigodes.plano` (a interface para isso vem na F5).
+- **Idioma:** o Forge roda em inglês por padrão, e o Foundry só carrega o arquivo do idioma escolhido (mais o inglês, como reserva). Por isso `lang/pt-BR.json` também está registrado como `en` (correção da 0.1.1).
 - **Grade:** 1 quadrado = 1/2 côvado (decisão de 19/11, mapas da Primeira Noite).
 
 ## Leituras de regra que pedem confirmação do André
