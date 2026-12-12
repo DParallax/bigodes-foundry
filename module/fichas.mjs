@@ -6,6 +6,8 @@ import { montarPool } from "./pesagem.mjs";
 import { planoAtual } from "./configuracoes.mjs";
 import { pesarAtributo, rolarCriatura } from "./rolagem.mjs";
 import { OFICIOS } from "./modelos.mjs";
+import { queimarKa, limparSessao } from "./ka.mjs";
+import { rolarJulgamento } from "./julgamento.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -35,7 +37,8 @@ export class FichaGato extends HandlebarsApplicationMixin(ActorSheetV2) {
       editarItem: FichaGato.#editarItem,
       apagarItem: FichaGato.#apagarItem,
       alternarUso: FichaGato.#alternarUso,
-      novaSessao: FichaGato.#novaSessao
+      novaSessao: FichaGato.#novaSessao,
+      julgamento: FichaGato.#julgamento
     }
   };
 
@@ -139,15 +142,12 @@ export class FichaGato extends HandlebarsApplicationMixin(ActorSheetV2) {
   /** Golpe Fatal: queimar 1 Ka para ficar de pé. */
   static async #queimarKa() {
     if (!this.isEditable) return;
-    const atual = this.document.system.ka.value;
-    if (atual <= 0) return ui.notifications.warn(t("Aviso.SemKa"));
-    await this.document.update({ "system.ka.value": atual - 1 });
-    const nome = foundry.utils.escapeHTML(this.document.name);
-    const texto = atual - 1 <= 0 ? t("Julgamento.Texto", { nome }) : t("Ka.Fatal", { nome, n: atual - 1 });
-    await ChatMessage.create({
-      speaker: ChatMessage.getSpeaker({ actor: this.document }),
-      content: `<div class="bigodes ${atual - 1 <= 0 ? "aviso-julgamento" : "aviso-ka"}"><p>${texto}</p></div>`
-    });
+    await queimarKa(this.document, "fatal");
+  }
+
+  static async #julgamento() {
+    if (!this.isEditable) return;
+    await rolarJulgamento(this.document);
   }
 
   static async #marcarIb(event, alvo) {
@@ -196,6 +196,7 @@ export class FichaGato extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (!this.isEditable) return;
     const atualizar = Object.fromEntries(Object.keys(this.document.system.nomesGanhos).map(k => [`system.nomesGanhos.${k}.usado`, false]));
     await this.document.update(atualizar);
+    await limparSessao(this.document);
     const itens = this.document.items.filter(i => i.system.usado).map(i => ({ _id: i.id, "system.usado": false }));
     if (itens.length) await this.document.updateEmbeddedDocuments("Item", itens);
     ui.notifications.info(t("Verso.SessaoNova", { nome: this.document.name }));

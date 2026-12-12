@@ -2,6 +2,7 @@
  * BIGODES · Combate: alvos, ferimentos, Vigor, golpe Fatal e testes opostos.
  */
 import { SISTEMA } from "./configuracoes.mjs";
+import { queimarKa } from "./ka.mjs";
 
 const t = (k, d) => game.i18n.format(`BIGODES.${k}`, d ?? {});
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
@@ -158,17 +159,8 @@ export function ativarFatal(message, html) {
   btn.addEventListener("click", async ev => {
     ev.preventDefault();
     btn.disabled = true;
-    const ka = actor.system.ka.value;
-    if (ka <= 0) return ui.notifications.warn(t("Aviso.SemKa"));
-    await actor.update({ "system.ka.value": ka - 1 });
-    const nome = esc(actor.name);
-    const julgamento = ka - 1 <= 0;
-    await ChatMessage.create({
-      speaker: ChatMessage.getSpeaker({ actor }),
-      content: julgamento
-        ? `<div class="bigodes aviso-julgamento"><h3>${t("Julgamento.Titulo")}</h3><p>${t("Julgamento.Texto", { nome })}</p></div>`
-        : `<div class="bigodes aviso-ka"><p>${t("Ka.Fatal", { nome, n: ka - 1 })}</p></div>`
-    });
+    const r = await queimarKa(actor, "fatal");
+    if (!r.ok) btn.disabled = false;
   });
 }
 

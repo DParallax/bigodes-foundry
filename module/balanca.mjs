@@ -34,9 +34,12 @@ async function contar(message) {
 
   // Página em Branco: os 6 sem par do gato contam em dobro no Pote.
   // Decide-se na primeira contagem da rolagem, com o Apagamento de antes dela.
+  // Os Cinco Dias Fora do Ano também dobram (e somam com a Página em Branco: ×4).
   const dobro = dados.contado ? !!antes.dobro
     : actor?.type === "gato" && actor.system.apagamento >= REGRAS.apagamento.paginaEmBranco;
-  const agora = { seis: l.seis, uns: l.uns, pote: l.seis * (dobro ? 2 : 1), apagamento: l.apagamento, dobro };
+  const cinco = dados.contado ? !!antes.cinco : game.settings.get(SISTEMA, "cincoDias");
+  const fator = (dobro ? 2 : 1) * (cinco ? 2 : 1);
+  const agora = { seis: l.seis, uns: l.uns, pote: l.seis * fator, apagamento: l.apagamento, dobro, cinco };
 
   const dTokens = agora.seis - antes.seis;
   const dUns = agora.uns - antes.uns;
@@ -79,12 +82,13 @@ export function limiteDoPote() {
   return REGRAS.pote.multiplicador * numeroDeJogadores();
 }
 
-async function conferirPote() {
+export async function conferirPote() {
   const pote = game.settings.get(SISTEMA, "pote");
   if (pote < limiteDoPote()) return;
   await game.settings.set(SISTEMA, "pote", 0);
   await ChatMessage.create({
-    content: `<div class="bigodes hora-da-serpente"><h3>${t("Hora.Titulo")}</h3><p>${t("Hora.Texto")}</p></div>`
+    content: `<div class="bigodes hora-da-serpente"><h3>${t("Hora.Titulo")}</h3><p>${t("Hora.Texto")}</p></div>`,
+    flags: { [SISTEMA]: { tipo: "hora" } }
   });
   Hooks.callAll("bigodes.horaDaSerpente");
 }

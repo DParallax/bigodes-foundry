@@ -6,7 +6,8 @@
 export const SISTEMA = "bigodes";
 
 export function registrarConfiguracoes() {
-  const reg = (chave, dados) => game.settings.register(SISTEMA, chave, { scope: "world", config: true, ...dados });
+  const avisar = () => Hooks.callAll("bigodes.balancaMudou");
+  const reg = (chave, dados) => game.settings.register(SISTEMA, chave, { scope: "world", config: true, onChange: avisar, ...dados });
 
   reg("plano", {
     name: "BIGODES.Config.Plano", hint: "BIGODES.Config.PlanoDica",
@@ -19,6 +20,11 @@ export function registrarConfiguracoes() {
   reg("pote", { name: "BIGODES.Config.Pote", hint: "BIGODES.Config.PoteDica", type: Number, default: 0 });
   reg("tokensIsefet", { name: "BIGODES.Config.Tokens", hint: "BIGODES.Config.TokensDica", type: Number, default: 0 });
   reg("contrapesos", { name: "BIGODES.Config.Contrapesos", hint: "BIGODES.Config.ContrapesosDica", type: Number, default: 0 });
+  reg("cincoDias", { name: "BIGODES.Config.CincoDias", hint: "BIGODES.Config.CincoDiasDica", type: Boolean, default: false });
+  reg("mostrarPote", { name: "BIGODES.Config.MostrarPote", hint: "BIGODES.Config.MostrarPoteDica", type: Boolean, default: false });
+  game.settings.register(SISTEMA, "vaso", { scope: "client", config: true, name: "BIGODES.Config.Vaso", hint: "BIGODES.Config.VasoDica", type: Boolean, default: true, onChange: avisar });
+  reg("imagemPausa", { name: "BIGODES.Config.ImagemPausa", hint: "BIGODES.Config.ImagemPausaDica", type: String, default: "", filePicker: "image" });
+  game.settings.register(SISTEMA, "tema", { scope: "client", config: true, name: "BIGODES.Config.Tema", hint: "BIGODES.Config.TemaDica", type: Boolean, default: true, onChange: v => document.body.classList.toggle("bigodes-tema", v) });
 }
 
 /** Plano em vigor: a cena pode fixar o seu (flags.bigodes.plano); se não, vale o do mundo. */

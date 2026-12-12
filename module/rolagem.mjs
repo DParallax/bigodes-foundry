@@ -5,6 +5,7 @@
 import { REGRAS } from "./regras.mjs";
 import { montarPool, lerGato, lerCriatura, grau, oposta } from "./pesagem.mjs";
 import { SISTEMA, planoAtual } from "./configuracoes.mjs";
+import { queimarKa, usouNaSessao, marcarUsoNaSessao } from "./ka.mjs";
 import { alvosAtuais, htmlDosAlvos, htmlDaDisputa, acaoDoEscriba } from "./combate.mjs";
 
 const t = (k, d) => game.i18n.format(`BIGODES.${k}`, d ?? {});
@@ -39,16 +40,24 @@ export async function pesarAtributo(actor, atributo, { rapido = false } = {}) {
   const ferida = (atributo === "neferu" && s.ferimentos.feridaNeferu) || (atributo === "nakht" && s.ferimentos.feridaNakht) ? 1 : 0;
   const arranhoes = s.ferimentos.arranhoes;
 
-  let escolha = { dificuldade: "normal", bonus: 0, formaDuat: plano === "duat", nome: "" };
+  const culto = s.culto.patrono;
+  let escolha = { dificuldade: "normal", bonus: 0, formaDuat: plano === "duat", nome: "", olho: false, palavra: 0 };
   if (!rapido) {
-    escolha = await janelaDaPesagem({ actor, atributo, plano, pontos, patrono, arranhoes, ferida, nomes: s.nomesEmUso.filter(n => !n.usado) });
+    escolha = await janelaDaPesagem({ actor, atributo, plano, pontos, patrono, arranhoes, ferida, nomes: s.nomesEmUso.filter(n => !n.usado),
+      culto, palavraLivre: culto === "thoth" && !usouNaSessao(actor, "palavra") });
     if (!escolha) return null;
   }
   const nomeGanho = escolha.nome ? s.nomesGanhos[escolha.nome] : null;
-  if (nomeGanho) escolha.bonus = 1;
+  if (nomeGanho || escolha.olho) escolha.bonus = 1;
 
   const pool = montarPool({ pontos, patrono, plano, formaDuat: escolha.formaDuat, bonus: escolha.bonus, penalidade: arranhoes + ferida });
   const { roll, valores } = await rolarD6(pool.dados);
+
+  // Thoth · A Palavra Escrita: um dado conta como o número declarado e não fala pela balança.
+  if (escolha.palavra >= 1 && escolha.palavra <= 6 && valores.length) {
+    valores[valores.length - 1] = { v: escolha.palavra, escolhido: true, declarado: true };
+    await marcarUsoNaSessao(actor, "palavra");
+  }
 
   // O Arranhão vale só para o próximo teste; o Nome Ganho, 1×/sessão.
   const mudancas = {};
@@ -62,6 +71,8 @@ export async function pesarAtributo(actor, atributo, { rapido = false } = {}) {
     atributo, patrono, plano,
     rotulo: t(`Atributo.${atributo}`),
     dificuldade: escolha.dificuldade,
+    culto,
+    olho: !!escolha.olho && !nomeGanho,
     pool: { ...pool, pontos, arranhoes, ferida, nomeGanho: nomeGanho?.nome ?? null },
     dados: valores,
     kaUsado: false,
@@ -115,7 +126,7 @@ async function criarMensagem(actor, roll, dados) {
 /*  A janela antes de rolar                     */
 /* -------------------------------------------- */
 
-async function janelaDaPesagem({ actor, atributo, plano, pontos, patrono, arranhoes, ferida, nomes = [] }) {
+async function janelaDaPesagem({ actor, atributo, plano, pontos, patrono, arranhoes, ferida, nomes = [], culto = "", palavraLivre = false }) {
   const difs = ["normal", "dificil", "divina", "mistico"]
     .map(d => `<option value="${d}">${t(`Grau.${d}`)} (${REGRAS.dificuldades[d]})</option>`).join("");
   const pen = [];
@@ -127,6 +138,8 @@ async function janelaDaPesagem({ actor, atributo, plano, pontos, patrono, arranh
       <div class="form-group"><label>${t("Janela.Dificuldade")}</label><select name="dificuldade">${difs}</select></div>
       <div class="form-group"><label>${t("Janela.Bonus")}</label><input type="checkbox" name="bonus"></div>
       ${nomes.length ? `<div class="form-group"><label>${t("Janela.NomeGanho")}</label><select name="nome"><option value="">—</option>${nomes.map(n => `<option value="${n.chave}">${esc(n.nome)}${n.feito ? ` (${esc(n.feito)})` : ""}</option>`).join("")}</select></div><p class="dica">${t("Janela.NomeGanhoDica")}</p>` : ""}
+      ${culto === "horus" ? `<div class="form-group"><label>${t("Dom.OlhoJanela")}</label><input type="checkbox" name="olho"></div><p class="dica">${t("Dom.OlhoDica")}</p>` : ""}
+      ${palavraLivre ? `<div class="form-group"><label>${t("Dom.PalavraJanela")}</label><select name="palavra"><option value="0">—</option>${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}">${n}</option>`).join("")}</select></div><p class="dica">${t("Dom.PalavraDica")}</p>` : ""}
       ${plano === "duat" ? `<div class="form-group"><label>${t("Janela.FormaDuat")}</label><input type="checkbox" name="formaDuat" checked></div>` : ""}
       ${pen.length ? `<p class="penalidades">${pen.join(" · ")}</p>` : ""}
     </div>`;
@@ -141,7 +154,9 @@ async function janelaDaPesagem({ actor, atributo, plano, pontos, patrono, arranh
           dificuldade: el.dificuldade.value,
           bonus: el.bonus.checked ? 1 : 0,
           formaDuat: el.formaDuat ? el.formaDuat.checked : false,
-          nome: el.nome ? el.nome.value : ""
+          nome: el.nome ? el.nome.value : "",
+          olho: el.olho ? el.olho.checked : false,
+          palavra: el.palavra ? Number(el.palavra.value) : 0
         };
       }
     }],
@@ -190,7 +205,8 @@ export function htmlDoCartao(dados) {
       const ok = l.equilibrios >= pedido;
       veredito = `<span class="veredito ${ok ? "ok" : "falhou"}">${t("Grau." + dados.dificuldade)}: ${t(ok ? "Cartao.Passou" : "Cartao.NaoPassou")}</span>`;
     }
-    resultado = `<div class="resultado ${g}"><span class="numero">${l.equilibrios}</span> ${t(l.equilibrios === 1 ? "Cartao.Equilibrio" : "Cartao.Equilibrios")}`
+    if (dados.sopro) resultado = `<div class="resultado brutal">${t("Dom.SoproResultado")}</div>`;
+    else resultado = `<div class="resultado ${g}"><span class="numero">${l.equilibrios}</span> ${t(l.equilibrios === 1 ? "Cartao.Equilibrio" : "Cartao.Equilibrios")}`
       + (l.equilibrios ? ` · <span class="grau">${t("Grau." + g)}</span>` : "")
       + `${veredito}</div>`;
   }
@@ -209,7 +225,7 @@ export function htmlDoCartao(dados) {
   if (ehGato && p.base !== undefined) {
     const partes = [p.pontos !== undefined ? `2 + ${p.pontos} ${t("Cartao.Pontos")}` : `${p.base}`];
     if (p.duat) partes.push(`+${p.duat} ${t("Cartao.Duat")}`);
-    if (p.bonus) partes.push(p.nomeGanho ? `+1 ${t("Cartao.NomeGanho")} «${esc(p.nomeGanho)}»` : `+${p.bonus} ${t("Cartao.Bonus")}`);
+    if (p.bonus) partes.push(p.nomeGanho ? `+1 ${t("Cartao.NomeGanho")} «${esc(p.nomeGanho)}»` : dados.olho ? `+1 ${t("Dom.Olho")}` : `+${p.bonus} ${t("Cartao.Bonus")}`);
     if (p.cortados) partes.push(`${t("Cartao.Teto")} ${p.teto}`);
     if (p.arranhoes) partes.push(`−${p.arranhoes} ${t("Cartao.Arranhao")}`);
     if (p.ferida) partes.push(`−1 ${t("Cartao.Ferida")}`);
@@ -224,6 +240,7 @@ export function htmlDoCartao(dados) {
       <button type="button" data-tooltip-direction="UP" data-acao="rerolarDado" data-tooltip="${t("Cartao.RerolarDadoDica")}">↻ ${t("Cartao.RerolarDado")}</button>
       <button type="button" data-tooltip-direction="UP" data-acao="rerolarSobras" data-tooltip="${t("Cartao.RerolarSobrasDica")}">↻ ${t("Cartao.RerolarSobras")}</button>
     </div>
+    ${htmlDosDons(dados, l)}
     <p class="dica-selecao">${t("Cartao.Selecione")}</p>` : "";
 
   const plano = dados.plano ? `<span class="plano ${dados.plano}">${t("Plano." + dados.plano)}</span>` : "";
@@ -241,6 +258,17 @@ export function htmlDoCartao(dados) {
     ${htmlDosAlvos(dados, l)}${htmlDaDisputa(dados)}
     ${acoes}
   </div>`;
+}
+
+/** Botões dos Dons que mexem nos dados e do Ponto do Juramento. */
+function htmlDosDons(dados, l) {
+  const b = [];
+  const btn = (acao, icone, rotulo, dica, off = false) =>
+    `<button type="button" class="dom" data-tooltip-direction="UP" data-acao="${acao}" ${off ? "disabled" : ""} data-tooltip="${t(dica)}"><i class="fa-solid ${icone}"></i> ${t(rotulo)}</button>`;
+  if (dados.culto === "bastet") b.push(btn("setimaDanca", "fa-person-dress", "Dom.SetimaDanca", "Dom.SetimaDancaDica", dados.setimaDanca));
+  if (dados.culto === "sekhmet" && l.equilibrios === 0) b.push(btn("sopro", "fa-fire", "Dom.Sopro", "Dom.SoproDica", dados.sopro));
+  if (dados.patrono && dados.pool?.juramento) b.push(btn("juramento", "fa-ankh", "Dom.Juramento", "Dom.JuramentoDica", dados.juramentoUsado));
+  return b.length ? `<div class="acoes dons">${b.join("")}</div>` : "";
 }
 
 /* -------------------------------------------- */
@@ -264,7 +292,7 @@ export function ativarCartao(message, html) {
   }));
 
   if (!message.isOwner) {
-    cartao.querySelector(".acoes")?.remove();
+    cartao.querySelectorAll(".acoes").forEach(el => el.remove());
     cartao.querySelector(".dica-selecao")?.remove();
     return;
   }
@@ -291,12 +319,11 @@ export function ativarCartao(message, html) {
 
 async function acaoNoCartao(message, acao, indice) {
   const dados = foundry.utils.deepClone(message.flags[SISTEMA]);
-  const precisaDado = ["virar", "menos", "mais", "rerolarDado"].includes(acao);
+  const precisaDado = ["virar", "menos", "mais", "rerolarDado", "setimaDanca", "juramento"].includes(acao);
   if (precisaDado && (indice === null || !dados.dados[indice])) {
     return ui.notifications.warn(t("Aviso.SelecioneDado"));
   }
   const d = dados.dados[indice];
-  let rodape = null;
 
   switch (acao) {
     case "virar": {
@@ -304,13 +331,44 @@ async function acaoNoCartao(message, acao, indice) {
       const actor = dados.actorUuid ? await fromUuid(dados.actorUuid) : null;
       if (!actor || actor.type !== "gato") return ui.notifications.warn(t("Aviso.SemGato"));
       if (!actor.isOwner) return ui.notifications.warn(t("Aviso.SemPermissao"));
-      const ka = actor.system.ka.value;
-      if (ka <= 0) return ui.notifications.warn(t("Aviso.SemKa"));
+      const queima = await queimarKa(actor, "virar");
+      if (!queima.ok) return;
       d.v = oposta(d.v);
       d.virado = true;
       dados.kaUsado = true;
-      await actor.update({ "system.ka.value": ka - 1 });
-      if (ka - 1 <= 0) rodape = "julgamento";
+      break;
+    }
+    case "setimaDanca": {
+      // Bastet: 1×/sessão, protegendo alguém, vire um dado duplicado à face oposta, sem queimar Ka.
+      const actor = await donoDoDom(dados);
+      if (!actor) return;
+      if (usouNaSessao(actor, "setimaDanca")) return ui.notifications.warn(t("Aviso.DomUsado"));
+      if (dados.dados.filter(x => x.v === d.v).length < 2) return ui.notifications.warn(t("Aviso.SemDuplicado"));
+      d.v = oposta(d.v);
+      d.virado = true;
+      dados.setimaDanca = true;
+      await marcarUsoNaSessao(actor, "setimaDanca");
+      break;
+    }
+    case "sopro": {
+      // Sekhmet: 1×/sessão, 0 pares vira sucesso brutal; o Ib anda 1 passo para Isefet.
+      const actor = await donoDoDom(dados);
+      if (!actor) return;
+      if (usouNaSessao(actor, "sopro")) return ui.notifications.warn(t("Aviso.DomUsado"));
+      if (lerMensagem(dados).equilibrios > 0) return;
+      dados.sopro = true;
+      await marcarUsoNaSessao(actor, "sopro");
+      await actor.update({ "system.ib": Math.max(REGRAS.ib.min, actor.system.ib - 1) });
+      break;
+    }
+    case "juramento": {
+      // Ponto do Juramento: 1×/cena, re-rolar um dado sem par numa rolagem do patrono.
+      if (dados.juramentoUsado) return;
+      if (!lerMensagem(dados).sobras.includes(indice)) return ui.notifications.warn(t("Aviso.SelecioneSobra"));
+      const { roll, valores } = await rolarD6(1);
+      await mostrar3D(roll);
+      dados.dados[indice] = valores[0];
+      dados.juramentoUsado = true;
       break;
     }
     case "menos":
@@ -340,11 +398,11 @@ async function acaoNoCartao(message, acao, indice) {
   }
 
   await message.update({ content: htmlDoCartao(dados), [`flags.${SISTEMA}`]: dados });
-  if (rodape === "julgamento") {
-    const actor = await fromUuid(dados.actorUuid);
-    await ChatMessage.create({
-      speaker: ChatMessage.getSpeaker({ actor }),
-      content: `<div class="bigodes aviso-julgamento"><h3>${t("Julgamento.Titulo")}</h3><p>${t("Julgamento.Texto", { nome: esc(actor.name) })}</p></div>`
-    });
-  }
+}
+
+async function donoDoDom(dados) {
+  const actor = dados.actorUuid ? await fromUuid(dados.actorUuid) : null;
+  if (!actor || actor.type !== "gato") { ui.notifications.warn(t("Aviso.SemGato")); return null; }
+  if (!actor.isOwner) { ui.notifications.warn(t("Aviso.SemPermissao")); return null; }
+  return actor;
 }

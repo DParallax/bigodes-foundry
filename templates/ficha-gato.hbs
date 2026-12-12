@@ -69,6 +69,7 @@
           {{#each ka}}<button type="button" class="vida {{#if viva}}viva{{else}}queimada{{/if}}" data-action="marcarKa" data-n="{{n}}"><i class="fa-solid fa-ankh"></i></button>{{/each}}
         </div>
         <button type="button" class="fatal" data-action="queimarKa">{{localize "BIGODES.Ficha.QueimarKa"}}</button>
+        <button type="button" class="julgamento" data-action="julgamento" data-tooltip="{{localize 'BIGODES.Julgamento.FichaDica'}}"><i class="fa-solid fa-scale-balanced"></i> {{localize "BIGODES.Julgamento.Rolar"}}</button>
       </div>
       <div class="apagamento">
         <h2 class="isefet">{{localize "BIGODES.Ficha.Apagamento"}}</h2>

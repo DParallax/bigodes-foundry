@@ -1,0 +1,51 @@
+<div class="painel">
+  <section class="bloco plano">
+    <h2>{{localize "BIGODES.Painel.Plano"}}</h2>
+    <div class="botoes">
+      <button type="button" data-action="plano" data-plano="kemet" class="{{#if kemet}}ativo{{/if}}">{{localize "BIGODES.Plano.kemet"}}</button>
+      <button type="button" data-action="plano" data-plano="duat" class="{{#unless kemet}}ativo{{/unless}}">{{localize "BIGODES.Plano.duat"}}</button>
+    </div>
+    {{#if planoCena}}<p class="dica">{{localize "BIGODES.Painel.PlanoCena"}}</p>{{/if}}
+    <button type="button" data-action="cincoDias" class="alternar {{#if cincoDias}}ativo isefet{{/if}}"><i class="fa-solid fa-sun"></i> {{localize "BIGODES.Painel.CincoDias"}}</button>
+    <p class="dica">{{localize "BIGODES.Painel.CincoDiasDica"}}</p>
+  </section>
+
+  <section class="bloco pote">
+    <h2 class="isefet">{{localize "BIGODES.Config.Pote"}}</h2>
+    <div class="contador">
+      <button type="button" data-action="somar" data-chave="pote" data-n="-1">−</button>
+      <span class="numero">{{pote}} / {{limite}}</span>
+      <button type="button" data-action="somar" data-chave="pote" data-n="1">+</button>
+    </div>
+    <div class="barra"><span style="width: {{porcento}}%"></span></div>
+    <p class="dica">{{localize "BIGODES.Painel.Limite" n=jogadores}}</p>
+    <button type="button" data-action="mostrar" class="alternar {{#if mostrarPote}}ativo{{/if}}"><i class="fa-solid fa-eye"></i> {{localize "BIGODES.Painel.MostrarPote"}}</button>
+  </section>
+
+  <section class="bloco tokens">
+    <h2 class="isefet">{{localize "BIGODES.Painel.TokensIsefet"}}</h2>
+    <div class="contador">
+      <button type="button" data-action="somar" data-chave="tokensIsefet" data-n="-1">−</button>
+      <span class="numero">{{tokens}}</span>
+      <button type="button" data-action="somar" data-chave="tokensIsefet" data-n="1">+</button>
+      <button type="button" data-action="gastarTokens" class="gastar">{{localize "BIGODES.Painel.Gastar"}}</button>
+    </div>
+    <ul class="menu">{{#each menuIsefet}}<li><strong>{{c}}</strong> {{e}}</li>{{/each}}</ul>
+  </section>
+
+  <section class="bloco maat">
+    <h2 class="maat">{{localize "BIGODES.Painel.PratoDeMaat"}}</h2>
+    <div class="contador">
+      <button type="button" data-action="somar" data-chave="contrapesos" data-n="-1">−</button>
+      <span class="numero">{{contrapesos}}</span>
+      <button type="button" data-action="somar" data-chave="contrapesos" data-n="1">+</button>
+      <button type="button" data-action="gastarMaat" class="gastar">{{localize "BIGODES.Painel.Gastar"}}</button>
+    </div>
+    <ul class="menu">{{#each menuMaat}}<li><strong>{{c}}</strong> {{e}}</li>{{/each}}</ul>
+  </section>
+
+  <section class="bloco rodape">
+    <button type="button" data-action="novaSessao"><i class="fa-solid fa-moon"></i> {{localize "BIGODES.Painel.NovaSessao"}}</button>
+    <button type="button" data-action="novaAventura"><i class="fa-solid fa-book-open"></i> {{localize "BIGODES.Painel.NovaAventura"}}</button>
+  </section>
+</div>

@@ -2,7 +2,7 @@
   "id": "bigodes",
   "title": "Bigodes",
   "description": "Gatos guardiões no Egito Antigo. Sistema gratuito para o RPG de mesa Bigodes, de André «DParallax» Menari: a Pesagem (pares que somam 7), Ka, Ib e a balança de Isefet e Maat. Regras v0.8.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -53,7 +53,7 @@
   "primaryTokenAttribute": "ka",
   "url": "https://github.com/DParallax/bigodes-foundry",
   "manifest": "https://raw.githubusercontent.com/DParallax/bigodes-foundry/main/system.json",
-  "download": "https://raw.githubusercontent.com/DParallax/bigodes-foundry/main/dist/bigodes-0.3.0.zip",
+  "download": "https://raw.githubusercontent.com/DParallax/bigodes-foundry/main/dist/bigodes-0.4.0.zip",
   "packs": [
     {
       "name": "qualidades-e-defeitos",
@@ -77,5 +77,6 @@
         "qualidades-e-defeitos"
       ]
     }
-  ]
+  ],
+  "socket": true
 }

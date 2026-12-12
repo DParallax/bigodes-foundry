@@ -217,3 +217,111 @@
 .ficha-humano .titulo-bloco { text-transform: uppercase; font-size: .8rem; letter-spacing: .05em; margin: 0 0 .3rem; }
 .ficha-humano .termo.isefet { color: #A03A2A; }
 .ficha-humano .caixa input { appearance: auto; accent-color: #1E6E68; }
+
+/* ---------- F6 · Dons e Julgamento ---------- */
+.bigodes.cartao-pesagem .acoes.dons { margin-top: 4px; }
+.bigodes.cartao-pesagem .acoes.dons button { background: var(--bg-ouro); color: var(--bg-umbra); border-color: var(--bg-umbra); }
+.bigodes.cartao-pesagem .resultado.brutal { background: var(--bg-isefet); color: var(--bg-papiro); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 4px 6px; border-radius: 4px; }
+.bigodes.cartao-julgamento .dado.sobra.baixa { background: var(--bg-maat); color: var(--bg-papiro); border-color: var(--bg-maat); opacity: 1; }
+.bigodes.cartao-julgamento .dado.sobra.alta { background: var(--bg-isefet); color: var(--bg-papiro); border-color: var(--bg-isefet); opacity: 1; }
+.bigodes.cartao-julgamento .dado.rerolado { box-shadow: inset 0 -3px 0 var(--bg-limao); }
+.bigodes.cartao-julgamento .placar { text-align: center; font-size: 14px; margin: 6px 0 2px; }
+.bigodes.cartao-julgamento .placar strong { font-size: 20px; }
+.bigodes.cartao-julgamento .baixas-altas { display: block; font-size: 11px; color: var(--bg-sepia-clara); }
+.bigodes.cartao-julgamento .destino { font-weight: 700; text-align: center; padding: 6px; border-radius: 4px; background: var(--bg-umbra); color: var(--bg-papiro); }
+.bigodes.cartao-julgamento.destino-renasce .destino, .bigodes.cartao-julgamento.destino-ladoBom .destino { background: var(--bg-maat); }
+.bigodes.cartao-julgamento.destino-isefet .destino { background: var(--bg-isefet); }
+.bigodes.cartao-julgamento.destino-equilibrio .destino { background: var(--bg-ouro); color: var(--bg-umbra); }
+.bigodes.cartao-julgamento .motivo { font-size: 11px; font-style: italic; text-align: center; margin: 3px 0 0; }
+.bigodes.aviso-julgamento button, .bigodes.aviso-dom { margin-top: 4px; }
+.bigodes.aviso-dom { background: var(--bg-papiro); border-left: 4px solid var(--bg-ouro); padding: 4px 6px; color: var(--bg-sepia); }
+.bigodes.ficha .ka button.julgamento { margin-top: 4px; }
+
+/* ---------- F5 · Painel do Grande Escriba ---------- */
+.bigodes.painel-escriba .window-content { background: var(--bg-papiro); color: var(--bg-sepia); padding: 8px 12px; }
+.bigodes.painel-escriba h2 { font-family: var(--bg-titulo); text-transform: uppercase; letter-spacing: .08em; font-size: 13px; color: var(--bg-umbra); border-bottom: 1px solid var(--bg-ouro); margin: 8px 0 6px; }
+.bigodes.painel-escriba h2.isefet { color: var(--bg-isefet); }
+.bigodes.painel-escriba h2.maat { color: var(--bg-maat); }
+.bigodes.painel-escriba .botoes, .bigodes.painel-escriba .contador, .bigodes.painel-escriba .rodape { display: flex; gap: 6px; align-items: center; }
+.bigodes.painel-escriba button { color: var(--bg-sepia); background: rgba(255,255,255,.5); border: 1px solid var(--bg-sepia-clara); }
+.bigodes.painel-escriba button.ativo { background: var(--bg-maat); color: var(--bg-papiro); border-color: var(--bg-maat); }
+.bigodes.painel-escriba button.ativo.isefet { background: var(--bg-isefet); border-color: var(--bg-isefet); }
+.bigodes.painel-escriba button.alternar { width: 100%; margin-top: 6px; }
+.bigodes.painel-escriba .contador button { flex: 0 0 32px; }
+.bigodes.painel-escriba .contador .gastar { flex: 1; background: var(--bg-ouro); color: var(--bg-umbra); }
+.bigodes.painel-escriba .numero { font-size: 20px; font-weight: 700; min-width: 64px; text-align: center; }
+.bigodes.painel-escriba .barra { height: 8px; background: rgba(59,47,30,.15); border-radius: 4px; overflow: hidden; margin: 4px 0; }
+.bigodes.painel-escriba .barra span { display: block; height: 100%; background: var(--bg-isefet); }
+.bigodes.painel-escriba .menu { list-style: none; padding: 0; margin: 4px 0 0; font-size: 11px; color: var(--bg-sepia-clara); }
+.bigodes.painel-escriba .dica { font-size: 11px; color: var(--bg-sepia-clara); margin: 2px 0; }
+.bigodes.painel-escriba .rodape { margin-top: 10px; }
+.bigodes.painel-escriba .rodape button { flex: 1; }
+.bigodes.janela-menu .opcao { display: flex; gap: 6px; align-items: center; margin: 3px 0; }
+.bigodes.janela-menu .opcao.cara { opacity: .45; }
+.bigodes.gasto { padding: 4px 6px; border-radius: 4px; background: var(--bg-papiro); color: var(--bg-sepia); }
+.bigodes.gasto h3 { font-family: var(--bg-titulo); text-transform: uppercase; font-size: 12px; margin: 0 0 2px; border: none; }
+.bigodes.gasto-isefet { border-left: 4px solid var(--bg-isefet); }
+.bigodes.gasto-isefet h3 { color: var(--bg-isefet); }
+.bigodes.gasto-maat { border-left: 4px solid var(--bg-maat); }
+.bigodes.gasto-maat h3 { color: var(--bg-maat); }
+
+/* ---------- F5 · O vaso do Pote de Isefet ---------- */
+#bigodes-vaso { position: fixed; right: 330px; bottom: 12px; z-index: 60; display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: auto; user-select: none; }
+#bigodes-vaso[hidden] { display: none; }
+#bigodes-vaso .vaso { position: relative; width: 72px; height: 100px; cursor: grab; filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
+#bigodes-vaso .vaso:active { cursor: grabbing; }
+#bigodes-vaso svg { width: 100%; height: 100%; overflow: visible; }
+#bigodes-vaso .fundo { fill: #c9a77a; }
+#bigodes-vaso .liquido { fill: var(--bg-isefet); transition: y .8s ease; }
+#bigodes-vaso .contorno { fill: none; stroke: var(--bg-umbra); stroke-width: 3; }
+#bigodes-vaso .faixa { fill: none; stroke: var(--bg-umbra); stroke-width: 1.5; opacity: .55; }
+#bigodes-vaso .racha { fill: none; stroke: var(--bg-umbra); stroke-width: 2.5; stroke-linecap: round; opacity: 0; transition: opacity .6s; }
+#bigodes-vaso.racha-1 .racha.r1, #bigodes-vaso.racha-2 .racha.r2 { opacity: 1; }
+#bigodes-vaso.racha-2 .vaso { animation: bigodes-tremor 2.4s infinite; }
+#bigodes-vaso .numero { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font-weight: 700; font-size: 13px; color: var(--bg-papiro); text-shadow: 0 0 3px #000; pointer-events: none; }
+#bigodes-vaso .botoes { display: flex; gap: 4px; }
+#bigodes-vaso .botoes button { height: 24px; line-height: 1; padding: 0 8px; font-size: 12px; background: var(--bg-umbra); color: var(--bg-papiro); border: 1px solid var(--bg-ouro); border-radius: 4px; }
+#bigodes-vaso .botoes button.maat { background: var(--bg-maat); }
+#bigodes-vaso.quebrando .vaso { animation: bigodes-quebra 3.5s forwards; }
+#bigodes-vaso.quebrando .liquido { y: 140; }
+@keyframes bigodes-tremor { 0%, 90%, 100% { transform: rotate(0); } 93% { transform: rotate(-2deg); } 96% { transform: rotate(2deg); } }
+@keyframes bigodes-quebra {
+  0% { transform: scale(1); filter: drop-shadow(0 0 0 var(--bg-isefet)); }
+  10% { transform: scale(1.15) rotate(-4deg); filter: drop-shadow(0 0 14px var(--bg-isefet)); }
+  20% { transform: scale(1.1) rotate(4deg); }
+  35% { transform: scale(1.3); opacity: 0; filter: blur(3px) drop-shadow(0 0 20px var(--bg-isefet)); }
+  80% { opacity: 0; transform: scale(.6); }
+  100% { opacity: 1; transform: scale(1); filter: none; }
+}
+
+/* ---------- F8 · Tema do Bigodes (liga e desliga nas configurações) ---------- */
+body.bigodes-tema .application .window-header,
+body.bigodes-tema .app .window-header {
+  background: var(--bg-umbra); color: var(--bg-papiro); border-bottom: 2px solid var(--bg-ouro);
+}
+body.bigodes-tema .application .window-header .window-title,
+body.bigodes-tema .app .window-header .window-title {
+  font-family: var(--bg-titulo); text-transform: uppercase; letter-spacing: .08em; font-size: 13px; color: var(--bg-ouro);
+}
+body.bigodes-tema .application, body.bigodes-tema .app { border-color: var(--bg-ouro); }
+body.bigodes-tema #sidebar { --color-border-highlight: var(--bg-ouro); }
+body.bigodes-tema #sidebar-tabs, body.bigodes-tema #sidebar .tabs { border-color: var(--bg-ouro); }
+body.bigodes-tema #sidebar-tabs [aria-pressed="true"], body.bigodes-tema #sidebar-tabs .active { color: var(--bg-ouro); }
+body.bigodes-tema #sidebar h1, body.bigodes-tema #sidebar h2, body.bigodes-tema #sidebar h3,
+body.bigodes-tema .directory-header h3, body.bigodes-tema .folder-header h3 { font-family: var(--bg-titulo); text-transform: uppercase; letter-spacing: .06em; }
+body.bigodes-tema .chat-message { background: var(--bg-papiro); color: var(--bg-sepia); border: 1px solid var(--bg-ouro); border-radius: 6px; }
+body.bigodes-tema .chat-message .message-header, body.bigodes-tema .chat-message .message-sender { color: var(--bg-umbra); }
+body.bigodes-tema .chat-message .message-header { border-bottom: 1px solid rgba(193,154,61,.5); }
+body.bigodes-tema .chat-message .message-metadata { color: var(--bg-sepia-clara); }
+body.bigodes-tema .chat-message.whisper { border-left: 4px solid var(--bg-sepia-clara); }
+body.bigodes-tema .chat-message .bigodes.cartao-pesagem { border: none; padding: 4px 0 0; }
+body.bigodes-tema #hotbar .slot, body.bigodes-tema #hotbar .macro { border-color: var(--bg-ouro); }
+body.bigodes-tema #scene-controls .control, body.bigodes-tema #scene-controls button { --color-border-highlight: var(--bg-ouro); }
+body.bigodes-tema #players, body.bigodes-tema #navigation .scene, body.bigodes-tema #scene-navigation .scene { border-color: var(--bg-ouro); }
+/* Pausa: a balança espera. */
+body.bigodes-tema #pause figcaption, body.bigodes-tema #pause .caption, body.bigodes-tema #pause h3 { font-size: 0; }
+body.bigodes-tema #pause figcaption::after, body.bigodes-tema #pause .caption::after, body.bigodes-tema #pause h3::after {
+  content: "A BALANÇA ESPERA"; font-family: var(--bg-titulo); font-size: 28px; letter-spacing: .2em; color: var(--bg-ouro);
+}
+body.bigodes-tema #pause img { filter: sepia(1) saturate(3) hue-rotate(-10deg) brightness(.9); }
+body.bigodes-tema #pause img.bigodes-pausa { filter: none; animation: none; width: 160px; height: auto; }

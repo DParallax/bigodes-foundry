@@ -10,6 +10,9 @@ import { SISTEMA, registrarConfiguracoes, planoAtual } from "./module/configurac
 import { pesarAtributo, pesarLivre, rolarCriatura, ativarCartao } from "./module/rolagem.mjs";
 import { registrarBalanca, estadoDaBalanca } from "./module/balanca.mjs";
 import { ativarFatal } from "./module/combate.mjs";
+import { ativarJulgamento, rolarJulgamento } from "./module/julgamento.mjs";
+import { PainelDoEscriba, gastarContrapesos, gastarTokens, registrarSocket } from "./module/painel.mjs";
+import { montarVaso } from "./module/vaso.mjs";
 
 Hooks.once("init", () => {
   console.log(`Bigodes | Iniciando o sistema (regras v${REGRAS.versao})`);
@@ -50,15 +53,34 @@ Hooks.once("init", () => {
     pesarAtributo,
     rolarCriatura,
     plano: planoAtual,
-    balanca: estadoDaBalanca
+    balanca: estadoDaBalanca,
+    julgamento: rolarJulgamento,
+    painel: () => PainelDoEscriba.abrir(),
+    gastarContrapesos,
+    gastarTokens
   };
 });
 
 Hooks.once("ready", () => {
   registrarBalanca();
+  registrarSocket();
+  montarVaso();
+  document.body.classList.toggle("bigodes-tema", game.settings.get(SISTEMA, "tema"));
 });
 
 Hooks.on("renderChatMessageHTML", (message, html) => {
   ativarCartao(message, html);
   ativarFatal(message, html);
+  ativarJulgamento(message, html);
 });
+
+// Tema: a imagem da pausa (por exemplo, o logo da balança) vem das configurações do mundo.
+function trocarPausa(app, html) {
+  const src = game.settings.get(SISTEMA, "imagemPausa");
+  if (!src || !document.body.classList.contains("bigodes-tema")) return;
+  const raiz = html instanceof HTMLElement ? html : html?.[0];
+  const img = raiz?.querySelector("img");
+  if (img) { img.src = src; img.classList.add("bigodes-pausa"); }
+}
+Hooks.on("renderGamePause", trocarPausa);
+Hooks.on("renderPause", trocarPausa);

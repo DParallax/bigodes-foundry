@@ -163,14 +163,56 @@
       "SemKa": "Não resta Ka.",
       "SemSobras": "Não há sobras para re-rolar.",
       "AlvoSumiu": "O alvo não existe mais.",
-      "SemDisputa": "Não há Pesagem anterior de outro personagem para disputar."
+      "SemDisputa": "Não há Pesagem anterior de outro personagem para disputar.",
+      "DomUsado": "Este Dom já foi usado nesta sessão.",
+      "SemDuplicado": "A Sétima Dança vira um dado duplicado: escolha um dado que tenha outro igual.",
+      "SelecioneSobra": "Clique primeiro num dado sem par.",
+      "SemCarregados": "Não resta Carregado para re-rolar.",
+      "SemContrapesos": "O prato de Maat está vazio.",
+      "SemTokens": "Não há tokens de Isefet.",
+      "SemEscriba": "Nenhum Grande Escriba conectado para registrar o gasto."
     },
     "Ka": {
       "Fatal": "{nome} queima 1 Ka e fica de pé. Restam {n}."
     },
     "Julgamento": {
       "Titulo": "A sétima queima",
-      "Texto": "{nome} queimou a última vida. O gato parte para o Julgamento."
+      "Texto": "{nome} queimou a última vida. O gato parte para o Julgamento.",
+      "Rolar": "Julgamento",
+      "FichaDica": "Rolar o Julgamento: 20 dados, 4 por atributo",
+      "Janela": "O Julgamento",
+      "Titulo2": "O Julgamento",
+      "Resumo": "{n} dados, 4 por atributo",
+      "Ib": "Ib {ib}",
+      "Carregados": "{n} Carregados (re-rolam sobras)",
+      "RenIncompleto": "Ren Original incompleto",
+      "RenIncompletoCurto": "Ren incompleto",
+      "RenDica": "Com o Ren incompleto, todo empate perde.",
+      "Sobras": "sobras",
+      "BaixasAltas": "{b} baixas × {a} altas",
+      "Destino": {
+        "renasce": "A alma retorna como filhote, com {n} lembrança(s), cada uma como um Nome Ganho.",
+        "ladoBom": "Sobras baixas vencem: o lado bom do Duat.",
+        "isefet": "Sobras altas vencem: Isefet reclama a alma (Devorado Regurgitado).",
+        "equilibrio": "Empate em equilíbrio: a balança fica parada. O jogador escolhe: renascer filhote sem nenhuma lembrança, ou ficar no Duat como guardião de uma Hora.",
+        "escriba": "Empate com o Ib no centro: o Grande Escriba decide."
+      },
+      "Motivo": {
+        "equilibrio": "Extremo de Maat e Ren incompleto: os dois valem.",
+        "extremoMaat": "Empate: o extremo de Maat faz todo empate vencer.",
+        "renIncompleto": "Empate: o Ren incompleto faz todo empate perder.",
+        "extremoIsefet": "Empate: o extremo de Isefet faz todo empate perder.",
+        "ibMaat": "Empate: o Ib pende para Maat.",
+        "ibIsefet": "Empate: o Ib pende para Isefet.",
+        "ibCentro": "Empate: o Ib está no centro."
+      },
+      "Carregado": "Carregado ({n})",
+      "CarregadoDica": "Cada Carregado re-rola uma sobra. Escolha o dado antes.",
+      "Pagina": "Página Nova",
+      "PaginaDica": "Primeiro uso de uma Página Nova: 2d6; duplicata = a Página era falsa.",
+      "PaginaFalsa": "duplicata, a Página era falsa e é riscada.",
+      "PaginaVale": "a Página se confirma.",
+      "Selecione": "Clique numa sobra para escolhê-la."
     },
     "Apagamento": {
       "NomeBorrao": "Borrão",
@@ -192,7 +234,17 @@
       "Tokens": "Tokens de Isefet",
       "TokensDica": "Tokens do Grande Escriba para gastar no menu de 1, 3 e 5.",
       "Contrapesos": "Contrapesos",
-      "ContrapesosDica": "O prato de Maat do bando. Zera entre aventuras."
+      "ContrapesosDica": "O prato de Maat do bando. Zera entre aventuras.",
+      "CincoDias": "Cinco Dias Fora do Ano",
+      "CincoDiasDica": "Cada 6 sem par conta em dobro no Pote.",
+      "MostrarPote": "Mostrar o número do Pote",
+      "MostrarPoteDica": "Os jogadores veem o número, além do vaso.",
+      "Vaso": "Mostrar o vaso do Pote",
+      "VasoDica": "O vaso de Isefet no canto da tela (só neste navegador).",
+      "Tema": "Tema do Bigodes",
+      "TemaDica": "Veste o Foundry com as cores e os títulos do Bigodes (só neste navegador).",
+      "ImagemPausa": "Imagem da pausa",
+      "ImagemPausaDica": "Com o Tema do Bigodes ligado, esta imagem (por exemplo, o logo da balança) substitui a engrenagem da pausa."
     },
     "Familia": {
       "tumba": "Tumba",
@@ -314,6 +366,68 @@
         "Segredo": "Um segredo do lugar que o gato conhece",
         "Perigo": "O fio de perigo: o que do Duat já rondou este lugar?"
       }
+    },
+    "Dom": {
+      "SetimaDanca": "Sétima Dança",
+      "SetimaDancaDica": "Bastet · 1×/sessão, protegendo alguém: vire o dado escolhido (um duplicado) à face oposta, sem queimar Ka.",
+      "Sopro": "Sopro da Leoa",
+      "SoproDica": "Sekhmet · 1×/sessão: a rolagem sem pares vira sucesso brutal, e o Ib anda 1 passo para Isefet.",
+      "SoproResultado": "Sucesso brutal · Sopro da Leoa (Ib 1 passo para Isefet)",
+      "Juramento": "Juramento",
+      "JuramentoDica": "Ponto do Juramento · 1×/cena: re-role o dado sem par escolhido nesta rolagem do patrono.",
+      "Olho": "Olho do Falcão",
+      "OlhoJanela": "Olho do Falcão (+1 dado)",
+      "OlhoDica": "Hórus · 1×/cena, depois de o Grande Escriba revelar o que você não via. Conta como o bônus do teste.",
+      "PalavraJanela": "Palavra Escrita: número declarado",
+      "PalavraDica": "Thoth · 1×/sessão: um dado conta como esse número e não fala pela balança.",
+      "PassoLeve": "O Passo Leve de Anúbis: a primeira queima de Ka de {nome} no Duat nesta sessão não queima."
+    },
+    "Menu": {
+      "GatoApagamento": "Gato (para baixar Apagamento)",
+      "isefet": {
+        "dadoCriatura": "+1 dado numa rolagem de criatura",
+        "complicacao": "complicação menor de cena",
+        "vazamento": "um vazamento (O Que Saiu da Fresta)",
+        "talento": "uso extra do Talento de uma criatura",
+        "relogio": "avançar um relógio",
+        "entrada": "entrada dramática (só entre cenas)"
+      },
+      "maat": {
+        "dadoAliado": "+1 dado no teste de um aliado",
+        "anular": "anular uma complicação menor",
+        "sobras": "re-rolar as sobras de uma rolagem",
+        "atrasar": "atrasar um relógio de Ameaça",
+        "apagamento": "baixar 1 caixa de Apagamento",
+        "pote": "tirar 5 marcas do Pote",
+        "aliado": "entrada de um aliado de Maat entre cenas"
+      }
+    },
+    "Painel": {
+      "Titulo": "Painel do Grande Escriba",
+      "Plano": "Plano",
+      "PlanoCena": "Esta cena fixou o próprio plano; o botão muda os dois.",
+      "CincoDias": "Cinco Dias Fora do Ano",
+      "CincoDiasDica": "Cada 6 sem par conta em dobro no Pote; a Hora Vazia pode aparecer sem ser chamada.",
+      "Limite": "Limite: 5 × {n} jogadores",
+      "MostrarPote": "Mostrar o número do Pote aos jogadores",
+      "TokensIsefet": "Tokens de Isefet",
+      "PratoDeMaat": "Prato de Maat",
+      "Gastar": "Gastar",
+      "GastarMaat": "Gastar Contrapesos",
+      "GastarIsefet": "Gastar tokens de Isefet",
+      "TemMaat": "O prato de Maat tem {n}.",
+      "TemIsefet": "Você tem {n} tokens.",
+      "GastoMaat": "{quem} gasta {n} do prato de Maat",
+      "GastoIsefet": "O Grande Escriba gasta {n} tokens",
+      "NovaSessao": "Nova sessão",
+      "NovaSessaoPergunta": "Zerar o Pote e devolver a todos os gatos os usos de sessão (Dons, Nomes Ganhos, cartas)?",
+      "SessaoComecou": "Nova sessão: Pote zerado e usos devolvidos.",
+      "NovaAventura": "Nova aventura",
+      "NovaAventuraPergunta": "Zerar tokens de Isefet, Contrapesos e o Pote?"
+    },
+    "Vaso": {
+      "Dica": "O Pote de Isefet. Arraste para mudar de lugar.",
+      "MaatDica": "Prato de Maat: Contrapesos do bando. Clique para gastar."
     }
   }
 }
