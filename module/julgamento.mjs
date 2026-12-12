@@ -3,6 +3,7 @@
  * 20 dados fixos, 4 por atributo; pares de 7; Equilíbrios contra sobras;
  * sobras baixas (1–3) contra altas (4–6); o Ib desempata.
  * Cada Carregado (nome não riscado) re-rola uma sobra.
+ * O cartão vai cego e só para o Grande Escriba; a mesa recebe só o aviso de que houve Julgamento.
  */
 import { REGRAS } from "./regras.mjs";
 import { lerGato } from "./pesagem.mjs";
@@ -60,11 +61,19 @@ export async function rolarJulgamento(actor) {
     ib: s.ib, renIncompleto: escolha.ren,
     carregados, carregadosUsados: 0
   };
+  // Só o Grande Escriba vê os dados e o destino; a mesa vê apenas que o Julgamento aconteceu.
+  const speaker = ChatMessage.getSpeaker({ actor });
+  await ChatMessage.create({
+    speaker,
+    content: `<div class="bigodes aviso-julgamento"><h3><i class="fa-solid fa-scale-balanced"></i> ${t("Julgamento.Titulo2")}</h3><p>${t("Julgamento.Realizado", { nome: esc(actor.name) })}</p></div>`
+  });
   return ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor }),
+    speaker,
     content: htmlDoJulgamento(flags),
     rolls: [roll],
     sound: CONFIG.sounds.dice,
+    whisper: ChatMessage.getWhisperRecipients("GM").map(u => u.id),
+    blind: true,
     flags: { [SISTEMA]: flags }
   });
 }
@@ -111,10 +120,10 @@ export function ativarJulgamento(message, html) {
   if (message.getFlag(SISTEMA, "tipo") !== "julgamento") return;
   const cartao = html.querySelector(".cartao-julgamento");
   if (!cartao) return;
-  if (!game.user.isGM) cartao.querySelectorAll("[data-gm]").forEach(el => el.remove());
-  if (!message.isOwner) {
-    cartao.querySelector("[data-julg='carregado']")?.remove();
-    cartao.querySelector(".dica-selecao")?.remove();
+  // Os detalhes e os botões são só do Grande Escriba (a mensagem já vai cega para os jogadores).
+  if (!game.user.isGM) {
+    cartao.querySelectorAll(".acoes, .dica-selecao").forEach(el => el.remove());
+    return;
   }
   cartao.querySelectorAll(".dado.sobra").forEach(el => el.addEventListener("click", ev => {
     ev.preventDefault();

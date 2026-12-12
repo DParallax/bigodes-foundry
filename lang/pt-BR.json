@@ -207,12 +207,13 @@
         "ibCentro": "Empate: o Ib está no centro."
       },
       "Carregado": "Carregado ({n})",
-      "CarregadoDica": "Cada Carregado re-rola uma sobra. Escolha o dado antes.",
+      "CarregadoDica": "Cada Carregado re-rola uma sobra. Escolha o dado antes (decida com o jogador).",
       "Pagina": "Página Nova",
       "PaginaDica": "Primeiro uso de uma Página Nova: 2d6; duplicata = a Página era falsa.",
       "PaginaFalsa": "duplicata, a Página era falsa e é riscada.",
       "PaginaVale": "a Página se confirma.",
-      "Selecione": "Clique numa sobra para escolhê-la."
+      "Selecione": "Clique numa sobra para escolhê-la.",
+      "Realizado": "O Julgamento de {nome} foi realizado. A balança pesou; o Grande Escriba conhece o destino."
     },
     "Apagamento": {
       "NomeBorrao": "Borrão",
