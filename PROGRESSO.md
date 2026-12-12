@@ -19,7 +19,8 @@ Regras: `claude/00_BASE_BIGODES.md` e `sistema/regras_v08.md`, no projeto Bigode
 ## Decisões técnicas
 
 - **Versões:** `compatibility.minimum` 13, `verified` 14. Só ApplicationV2 e TypeDataModel; nada de AppV1.
-- **Hospedagem:** o André usa The Forge. Instalação por zip enquanto o repositório for privado; por manifesto quando ficar público.
+- **Hospedagem:** o André usa The Forge. Repositório público desde 12/12. Instalação por manifesto: `https://raw.githubusercontent.com/DParallax/bigodes-foundry/main/system.json`.
+- **Publicar versão:** subir `version` no `system.json`, rodar `tools/empacotar.sh` (gera `dist/bigodes-<versão>.zip` e acerta o `download`), commitar e dar push no `main`. Esta sessão não pode criar releases do GitHub, por isso o zip mora em `dist/`.
 - **Uma regra, um lugar:** `module/regras.mjs`. O motor (`module/pesagem.mjs`) não depende do Foundry e serve também ao rolador gratuito.
 - **Quem conta a balança:** o cliente do Grande Escriba ativo (`module/balanca.mjs`), por diferença, a cada rolagem criada ou alterada. Estado em configurações do mundo: `pote`, `tokensIsefet`, `contrapesos`, `plano`, `jogadores`.
 - **Plano:** configuração do mundo; uma cena pode fixar o seu com `flags.bigodes.plano` (a interface para isso vem na F5).
